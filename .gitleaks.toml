@@ -1,0 +1,13 @@
+# gitleaks: default rules + allow the obviously fake placeholders used in docs/tests.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "documentation placeholders"
+regexes = [
+  '''CHANGE-ME-[A-Za-z0-9!_-]+''',
+  '''Change-Me-[A-Za-z0-9!_-]+''',
+]
+paths = [
+  '''docs/evidence/.*\.png''',
+]

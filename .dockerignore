@@ -14,3 +14,9 @@ deploy
 *.md
 Makefile
 compose.yaml
+infra
+k8s
+scripts
+docs
+loadtest
+.trivyignore

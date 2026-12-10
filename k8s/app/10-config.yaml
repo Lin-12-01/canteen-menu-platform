@@ -1,0 +1,19 @@
+# Non-secret configuration. Secrets (SECRET_KEY, app_rw password) are NOT here:
+# CI reads them from Secret Manager at deploy time and creates the Secret
+# "canteen-menu-secrets", mounted as files (*_FILE variables).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: canteen-menu-config
+  namespace: ${NAMESPACE}
+data:
+  APP_NAME: "${APP_NAME}"
+  APP_OWNER: "${APP_OWNER}"
+  # ${DB_PASSWORD} is NOT rendered by envsubst; it is filled in by the app from DB_PASSWORD_FILE (URL-encoded).
+  DB_URL: "mysql+pymysql://app_rw:${DB_PASSWORD}@mysql-primary.${NAMESPACE}.svc.cluster.local:3306/${DB_NAME}"
+  STORAGE_BACKEND: "gcs"
+  BUCKET: "${BUCKET}"
+  LOG_LEVEL: "INFO"
+  LOG_FORMAT: "json"
+  PASSWORD_MIN_LENGTH: "${PASSWORD_MIN_LENGTH}"
+  GOOGLE_CLOUD_PROJECT: "${PROJECT_ID}"

@@ -1,4 +1,6 @@
-.PHONY: venv test lint fmt build up down logs
+.PHONY: venv test lint fmt fmt-tf validate-tf build up down logs render bootstrap-tf plan apply k8s-bootstrap deploy evidence teardown
+
+TF_PROD = terraform -chdir=infra/envs/prod
 
 venv:
 	python3.12 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
@@ -12,14 +14,44 @@ lint:
 fmt:
 	.venv/bin/ruff format . && .venv/bin/ruff check --fix .
 
-build:
-	docker build -t campus-app:dev .
+fmt-tf:            ## run before every commit that touches infra/
+	terraform fmt -recursive infra
 
-up:
-	docker compose up --build -d
+validate-tf:
+	for d in infra/bootstrap infra/envs/prod; do terraform -chdir=$$d init -backend=false -input=false >/dev/null && terraform -chdir=$$d validate; done
+
+build:
+	docker build -t canteen-menu:dev .
+
+up:                ## local run with MySQL (variant engine)
+	docker compose --profile mysql up --build -d
 
 down:
-	docker compose down
+	docker compose --profile mysql down
 
 logs:
 	docker compose logs -f app
+
+render:            ## show rendered Kubernetes manifests
+	./scripts/render-k8s.sh k8s
+
+bootstrap-tf:
+	terraform -chdir=infra/bootstrap init && terraform -chdir=infra/bootstrap apply
+
+plan:
+	$(TF_PROD) init -backend-config=backend.hcl && $(TF_PROD) plan
+
+apply:             ## timed, for the reproducibility evidence
+	$(TF_PROD) init -backend-config=backend.hcl && { time $(TF_PROD) apply -auto-approve ; } 2>&1 | tee docs/evidence/terraform-apply.txt
+
+k8s-bootstrap:
+	./scripts/k8s-bootstrap.sh
+
+deploy:            ## make deploy TAG=<git-sha>
+	./scripts/deploy.sh $(TAG)
+
+evidence:
+	./scripts/collect-evidence.sh
+
+teardown:
+	./scripts/teardown.sh

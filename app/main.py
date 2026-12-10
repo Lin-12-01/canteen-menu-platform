@@ -2,6 +2,7 @@
 
 import html
 import logging
+import os
 import socket
 import sys
 import time
@@ -23,6 +24,19 @@ from .storage import make_storage
 
 log = logging.getLogger("campus")
 HOSTNAME = socket.gethostname()
+# Set on GKE (ConfigMap). Lets Cloud Logging join our JSON lines with the load balancer's request log.
+GCP_PROJECT = os.environ.get("GOOGLE_CLOUD_PROJECT", "")
+
+
+def request_ids(request: Request) -> tuple[str, str | None]:
+    """request_id for our logs + the Cloud Trace id the Google load balancer adds.
+
+    Order: client's X-Request-Id, else the trace id from X-Cloud-Trace-Context
+    (added by the GCP HTTPS load balancer, so LB log and app log share it), else random.
+    """
+    trace_id = request.headers.get("x-cloud-trace-context", "").split("/", 1)[0] or None
+    request_id = request.headers.get("x-request-id") or trace_id or uuid.uuid4().hex[:16]
+    return request_id, trace_id
 
 
 class ItemIn(BaseModel):
@@ -77,7 +91,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.middleware("http")
     async def observe(request: Request, call_next):
-        request_id = request.headers.get("x-request-id") or uuid.uuid4().hex[:16]
+        request_id, trace_id = request_ids(request)
         start = time.perf_counter()
         status = 500
         try:
@@ -91,16 +105,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             requests_total.labels(request.method, route, str(status)).inc()
             latency.labels(request.method, route).observe(elapsed)
             if route != "/metrics":
-                log.info(
-                    "request",
-                    extra={
-                        "request_id": request_id,
-                        "method": request.method,
-                        "path": request.url.path,
-                        "status": status,
-                        "duration_ms": round(elapsed * 1000, 1),
-                    },
-                )
+                extra = {
+                    "request_id": request_id,
+                    "method": request.method,
+                    "path": request.url.path,
+                    "status": status,
+                    "duration_ms": round(elapsed * 1000, 1),
+                }
+                if trace_id and GCP_PROJECT:
+                    extra["trace"] = f"projects/{GCP_PROJECT}/traces/{trace_id}"
+                log.info("request", extra=extra)
 
     @app.get("/", response_class=HTMLResponse)
     def home():
@@ -209,6 +223,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             data = storage.get(item.attachment_key)
             headers = {"content-disposition": f'attachment; filename="{item.attachment_name}"'}
             return Response(data, media_type=item.attachment_type or "application/octet-stream", headers=headers)
+
+    @app.get("/api/items/{item_id}/attachment-url")
+    def attachment_url(item_id: int, ttl: int = Query(300, ge=30, le=900)):
+        """Short-lived signed URL (GCS V4 / S3 presigned) so the browser downloads straight from the bucket."""
+        with db.session() as s:
+            item = get_or_404(s, item_id)
+            if not item.attachment_key:
+                raise HTTPException(404, "no attachment")
+            url = storage.signed_url(item.attachment_key, ttl)
+        if not url:
+            raise HTTPException(501, "signed URLs need STORAGE_BACKEND=s3 or gcs")
+        return {"url": url, "expires_in": ttl}
 
     @app.post("/api/admin/check-password")
     def password_policy(body: PasswordIn):

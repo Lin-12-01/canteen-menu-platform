@@ -1,0 +1,271 @@
+# Variant traffic_pattern = scheduled-peaks  ->  scheduled actions + target tracking
+#   * target tracking: HPA keeps average CPU at hpa_cpu_target (70 %)
+#   * scheduled actions: CronJobs raise the HPA minimum before breakfast/lunch and
+#     lower it afterwards; the cluster autoscaler adds a node when pods are pending.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: canteen-menu
+  namespace: ${NAMESPACE}
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: canteen-menu
+  minReplicas: 2
+  maxReplicas: 8
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: ${HPA_CPU_TARGET}
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      policies:
+        - type: Pods
+          value: 4
+          periodSeconds: 30
+    scaleDown:
+      stabilizationWindowSeconds: 300
+      policies:
+        - type: Pods
+          value: 1
+          periodSeconds: 60
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: canteen-menu
+  namespace: ${NAMESPACE}
+spec:
+  minAvailable: 1 # node drains / upgrades never take the menu offline
+  selector:
+    matchLabels:
+      app: canteen-menu
+---
+# --- scheduled actions (Asia/Almaty, UTC+5) ---------------------------------
+# The job uses the app image (python is already inside) and the in-cluster API with
+# the hpa-scheduler ServiceAccount, which may only get/patch this one HPA.
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: peak-breakfast-up
+  namespace: ${NAMESPACE}
+  labels: { app: hpa-scheduler }
+spec:
+  schedule: "45 7 * * 1-6" # 07:45 Mon-Sat, before breakfast (08:00-09:30)
+  timeZone: "Asia/Almaty"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      ttlSecondsAfterFinished: 86400
+      template:
+        metadata:
+          labels: { app: hpa-scheduler }
+        spec:
+          serviceAccountName: hpa-scheduler
+          restartPolicy: OnFailure
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            seccompProfile: { type: RuntimeDefault }
+          containers:
+            - name: patch-hpa
+              image: ${IMAGE}
+              env:
+                - { name: MIN_REPLICAS, value: "3" }
+                - { name: HPA_NAME, value: "canteen-menu" }
+                - { name: HPA_NAMESPACE, value: "${NAMESPACE}" }
+              command: ["python", "-c"]
+              args:
+                - |
+                  import json, os, ssl, urllib.request
+                  sa = "/var/run/secrets/kubernetes.io/serviceaccount"
+                  token = open(f"{sa}/token").read()
+                  ctx = ssl.create_default_context(cafile=f"{sa}/ca.crt")
+                  url = ("https://kubernetes.default.svc/apis/autoscaling/v2/namespaces/"
+                         f"{os.environ['HPA_NAMESPACE']}/horizontalpodautoscalers/{os.environ['HPA_NAME']}")
+                  body = json.dumps({"spec": {"minReplicas": int(os.environ["MIN_REPLICAS"])}}).encode()
+                  req = urllib.request.Request(url, data=body, method="PATCH", headers={
+                      "Authorization": f"Bearer {token}", "Content-Type": "application/merge-patch+json"})
+                  with urllib.request.urlopen(req, context=ctx, timeout=10) as r:
+                      print(json.dumps({"event": "hpa_min_changed", "minReplicas": os.environ["MIN_REPLICAS"], "status": r.status}))
+              resources:
+                requests: { cpu: 20m, memory: 32Mi }
+                limits: { cpu: 200m, memory: 64Mi }
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities: { drop: ["ALL"] }
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: peak-breakfast-down
+  namespace: ${NAMESPACE}
+  labels: { app: hpa-scheduler }
+spec:
+  schedule: "45 9 * * 1-6" # 09:45 back to baseline
+  timeZone: "Asia/Almaty"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      ttlSecondsAfterFinished: 86400
+      template:
+        metadata:
+          labels: { app: hpa-scheduler }
+        spec:
+          serviceAccountName: hpa-scheduler
+          restartPolicy: OnFailure
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            seccompProfile: { type: RuntimeDefault }
+          containers:
+            - name: patch-hpa
+              image: ${IMAGE}
+              env:
+                - { name: MIN_REPLICAS, value: "2" }
+                - { name: HPA_NAME, value: "canteen-menu" }
+                - { name: HPA_NAMESPACE, value: "${NAMESPACE}" }
+              command: ["python", "-c"]
+              args:
+                - |
+                  import json, os, ssl, urllib.request
+                  sa = "/var/run/secrets/kubernetes.io/serviceaccount"
+                  token = open(f"{sa}/token").read()
+                  ctx = ssl.create_default_context(cafile=f"{sa}/ca.crt")
+                  url = ("https://kubernetes.default.svc/apis/autoscaling/v2/namespaces/"
+                         f"{os.environ['HPA_NAMESPACE']}/horizontalpodautoscalers/{os.environ['HPA_NAME']}")
+                  body = json.dumps({"spec": {"minReplicas": int(os.environ["MIN_REPLICAS"])}}).encode()
+                  req = urllib.request.Request(url, data=body, method="PATCH", headers={
+                      "Authorization": f"Bearer {token}", "Content-Type": "application/merge-patch+json"})
+                  with urllib.request.urlopen(req, context=ctx, timeout=10) as r:
+                      print(json.dumps({"event": "hpa_min_changed", "minReplicas": os.environ["MIN_REPLICAS"], "status": r.status}))
+              resources:
+                requests: { cpu: 20m, memory: 32Mi }
+                limits: { cpu: 200m, memory: 64Mi }
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities: { drop: ["ALL"] }
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: peak-lunch-up
+  namespace: ${NAMESPACE}
+  labels: { app: hpa-scheduler }
+spec:
+  schedule: "40 11 * * 1-6" # 11:40, before the lunch rush (12:00-14:00)
+  timeZone: "Asia/Almaty"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      ttlSecondsAfterFinished: 86400
+      template:
+        metadata:
+          labels: { app: hpa-scheduler }
+        spec:
+          serviceAccountName: hpa-scheduler
+          restartPolicy: OnFailure
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            seccompProfile: { type: RuntimeDefault }
+          containers:
+            - name: patch-hpa
+              image: ${IMAGE}
+              env:
+                - { name: MIN_REPLICAS, value: "4" }
+                - { name: HPA_NAME, value: "canteen-menu" }
+                - { name: HPA_NAMESPACE, value: "${NAMESPACE}" }
+              command: ["python", "-c"]
+              args:
+                - |
+                  import json, os, ssl, urllib.request
+                  sa = "/var/run/secrets/kubernetes.io/serviceaccount"
+                  token = open(f"{sa}/token").read()
+                  ctx = ssl.create_default_context(cafile=f"{sa}/ca.crt")
+                  url = ("https://kubernetes.default.svc/apis/autoscaling/v2/namespaces/"
+                         f"{os.environ['HPA_NAMESPACE']}/horizontalpodautoscalers/{os.environ['HPA_NAME']}")
+                  body = json.dumps({"spec": {"minReplicas": int(os.environ["MIN_REPLICAS"])}}).encode()
+                  req = urllib.request.Request(url, data=body, method="PATCH", headers={
+                      "Authorization": f"Bearer {token}", "Content-Type": "application/merge-patch+json"})
+                  with urllib.request.urlopen(req, context=ctx, timeout=10) as r:
+                      print(json.dumps({"event": "hpa_min_changed", "minReplicas": os.environ["MIN_REPLICAS"], "status": r.status}))
+              resources:
+                requests: { cpu: 20m, memory: 32Mi }
+                limits: { cpu: 200m, memory: 64Mi }
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities: { drop: ["ALL"] }
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: peak-lunch-down
+  namespace: ${NAMESPACE}
+  labels: { app: hpa-scheduler }
+spec:
+  schedule: "30 14 * * 1-6" # 14:30 back to baseline
+  timeZone: "Asia/Almaty"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      ttlSecondsAfterFinished: 86400
+      template:
+        metadata:
+          labels: { app: hpa-scheduler }
+        spec:
+          serviceAccountName: hpa-scheduler
+          restartPolicy: OnFailure
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            seccompProfile: { type: RuntimeDefault }
+          containers:
+            - name: patch-hpa
+              image: ${IMAGE}
+              env:
+                - { name: MIN_REPLICAS, value: "2" }
+                - { name: HPA_NAME, value: "canteen-menu" }
+                - { name: HPA_NAMESPACE, value: "${NAMESPACE}" }
+              command: ["python", "-c"]
+              args:
+                - |
+                  import json, os, ssl, urllib.request
+                  sa = "/var/run/secrets/kubernetes.io/serviceaccount"
+                  token = open(f"{sa}/token").read()
+                  ctx = ssl.create_default_context(cafile=f"{sa}/ca.crt")
+                  url = ("https://kubernetes.default.svc/apis/autoscaling/v2/namespaces/"
+                         f"{os.environ['HPA_NAMESPACE']}/horizontalpodautoscalers/{os.environ['HPA_NAME']}")
+                  body = json.dumps({"spec": {"minReplicas": int(os.environ["MIN_REPLICAS"])}}).encode()
+                  req = urllib.request.Request(url, data=body, method="PATCH", headers={
+                      "Authorization": f"Bearer {token}", "Content-Type": "application/merge-patch+json"})
+                  with urllib.request.urlopen(req, context=ctx, timeout=10) as r:
+                      print(json.dumps({"event": "hpa_min_changed", "minReplicas": os.environ["MIN_REPLICAS"], "status": r.status}))
+              resources:
+                requests: { cpu: 20m, memory: 32Mi }
+                limits: { cpu: 200m, memory: 64Mi }
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities: { drop: ["ALL"] }

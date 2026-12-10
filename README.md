@@ -1,131 +1,79 @@
-# campus-app — final project template
+# canteen-menu platform — CSS4005 Final Project (GCP)
 
-> **CSS4005 Cloud Infrastructure Construction — Final Project template (Narxoz University).** Click **“Use this template”** to create your own public repo.
-> Assignment: [final-project.pdf](https://weeebdev-edu.github.io/css4005/pdfs/final-project.pdf) · Rubric: [final-project-rubric.pdf](https://weeebdev-edu.github.io/css4005/pdfs/final-project-rubric.pdf) · Report template: [final-project-report-template.pdf](https://weeebdev-edu.github.io/css4005/pdfs/final-project-report-template.pdf) · Free tier guide: [free-tier-guide.pdf](https://weeebdev-edu.github.io/css4005/pdfs/free-tier-guide.pdf)
+**Karim Asimov (S23067545), CSS4005-ENG-2 · Narxoz University**
 
+A production-style cloud platform for a small **canteen menu** service (dishes with descriptions, prices and
+photos). The app itself is the course's FastAPI `campus-app`; the project is everything around it:
+Terraform, GKE, a self-hosted MySQL pair, storage, secrets, CI/CD, monitoring, drills and cost control —
+all shaped by my personal variant.
 
-A small, production-shaped web service that you **deploy and operate** for your
-final project. The app is done for you, already observable and configurable.
-Your job is everything around it: infrastructure, containers, orchestration,
-CI/CD, secrets, monitoring, logging, security and the database.
-
-Click **Use this template** to create your own repository (public, so it works
-as a portfolio). Read your course's final-project assignment for the exact
-requirements and your personal variant.
-
-## What the app does
-
-- Stores **items** (title, description) in a relational database:
-  **PostgreSQL** or **MySQL**.
-- Stores **attachments** in object storage: a local folder, **Amazon S3** or
-  **Google Cloud Storage**.
-- Optionally records every write as an event in **ClickHouse** (analytics).
-- Exposes **health checks**, **Prometheus metrics** and **JSON logs**.
-- Has a **password policy checker** you can use in your security checks.
-
-## Run it locally (5 minutes)
-
-You need Docker with Compose.
-
-```bash
-cp .env.example .env            # edit the values; never commit .env
-docker compose up --build       # app + PostgreSQL
-curl localhost:8000/readyz      # {"ready":true,...}
-curl -X POST localhost:8000/api/items -H 'content-type: application/json' -d '{"title":"hello"}'
-```
-
-Other local setups:
-
-```bash
-# MySQL instead of PostgreSQL: switch DB_URL in .env to the mysql line, then
-docker compose --profile mysql up --build
-# ClickHouse analytics: uncomment CLICKHOUSE_URL in .env, then
-docker compose --profile clickhouse up --build
-# Prometheus (:9090) + Grafana (:3000, admin / GRAFANA_ADMIN_PASSWORD) with a ready dashboard
-docker compose --profile monitoring up --build
-# Port already taken on your machine? APP_PORT=8080 GRAFANA_PORT=3300 docker compose ...
-```
-
-Run the tests and the linter without Docker:
-
-```bash
-make venv && make test && make lint
-```
-
-## Configuration (environment variables)
-
-Every setting is an environment variable. **Any secret can instead be read from
-a file**: set `NAME_FILE=/path/to/file` (this is how Kubernetes and Docker
-secrets are mounted).
-
-| Variable | Required | Example / default | Meaning |
-|---|---|---|---|
-| `SECRET_KEY` | **yes** | 48 random chars | App secret. The app refuses to start if it's missing or shorter than 32 characters. |
-| `DB_URL` | **yes** | `postgresql+psycopg://app_rw:${DB_PASSWORD}@db:5432/campus` | Database. Use `mysql+pymysql://...` for MySQL. |
-| `DB_PASSWORD` | if `DB_URL` has `${DB_PASSWORD}` | from your secret manager | Filled into `DB_URL` and URL-encoded by the app. |
-| `CLICKHOUSE_URL` | no | `clickhouse://analytics:PW@clickhouse:8123/campus` | Enables the ClickHouse events table. |
-| `STORAGE_BACKEND` | no | `local` · `s3` · `gcs` | Where attachments go. |
-| `BUCKET` | for s3/gcs | `ivanov-230103-files` | Bucket name (or a folder for `local`). |
-| `APP_NAME` | no | `campus-app` | Shown on the home page. |
-| `APP_OWNER` | no | `Ivanov Ivan (230103001)` | **Put your name and ID here.** Shown on `/` and `/info`. |
-| `APP_VERSION`, `GIT_SHA` | no | set by your CI | Shown on `/info`; useful to prove which release is running. |
-| `LOG_LEVEL`, `LOG_FORMAT` | no | `INFO`, `json` | Logging. Keep JSON in production. |
-| `PASSWORD_MIN_LENGTH` | no | `12` | Used by the password checker. |
-
-Cloud credentials are **not** configured here. boto3 (AWS) and
-google-cloud-storage (GCP) use their default credential chains: an instance
-role or service account in the cloud, `AWS_ENDPOINT_URL` for local emulators.
-Never put access keys in the image, the repo or `.env` files you commit.
-
-## Endpoints
-
-| Method & path | What it does |
+| Variant | Value |
 |---|---|
-| `GET /` | HTML page with app name, owner, version and the host that served it |
-| `GET /info` | JSON: version, git sha, hostname, db engine, storage backend |
-| `GET /healthz` | Liveness: the process is up (no dependencies checked) |
-| `GET /readyz` | Readiness: database and storage reachable, else **503** |
-| `GET /metrics` | Prometheus: `http_requests_total`, `http_request_duration_seconds`, `items_total`, `db_up` |
-| `GET/POST /api/items` | List (with `limit`, `offset`) / create items |
-| `GET/PUT/DELETE /api/items/{id}` | Read / update / delete one item |
-| `POST/GET /api/items/{id}/attachment` | Upload / download a file (multipart field `file`, max 10 MB) |
-| `POST /api/admin/check-password` | `{"password": "..."}` → which policy rules pass |
+| theme / prefix | Canteen menu / `ci-karim-assimov-5235` |
+| VPC | `10.55.0.0/16` |
+| traffic | scheduled-peaks (breakfast + lunch) |
+| RPO / RTO | 4 h / 1 h |
+| budget | $15 / month |
+| DB | MySQL, self-hosted (primary + replica), no ClickHouse |
+| cluster | managed-k8s-if-credits → **GKE** |
+| HPA / alerts | CPU 70 % / CPU > 60 %, 5xx > 10 per min |
+| passwords | ≥ 14 chars, symbol required |
+| backups | 30 days |
 
-Interactive API docs: `http://localhost:8000/docs`.
+![architecture](docs/architecture.png)
 
-## What's in the repo
+## What runs where
+
+- **Edge:** global external Application Load Balancer, static IP, HTTPS (TLS ≥ 1.2, self-signed — no domain),
+  HTTP→HTTPS redirect, health checks on `/readyz`.
+- **App tier:** GKE Standard, zonal control plane, private nodes in `europe-west1-b` + `-c`, Workload Identity,
+  Dataplane V2. Deployment spread across zones, HPA 70 %, PDB, CronJobs that pre-scale for meal peaks,
+  cluster autoscaler 2→3 nodes.
+- **DB tier:** MySQL 8.0 on two VMs (one instance template + startup script), async GTID replication over TLS,
+  separate data disks, snapshots every 4 h (30 d), mysqldump every 4 h to GCS, scripted failover.
+- **Security:** no public IPs on VMs/nodes, IAP-only SSH, firewall rules chained by tag/SA + a deny-by-default
+  firewall policy on the DB subnet, least-privilege service accounts, Secret Manager, keyless CI (WIF).
+- **Ops:** Managed Prometheus + Ops Agent, dashboard and 6 alert policies as code, JSON logs traced by `request_id`
+  from the LB to the pod, budget alert.
+
+## Repository map
 
 ```
-app/                 the service (FastAPI, SQLAlchemy, prometheus-client)
-app/sql/             EXAMPLE least-privilege roles for PostgreSQL / MySQL, ClickHouse DDL
-tests/               pytest suite (uses SQLite, no services needed)
-Dockerfile           multi-stage, non-root, with HEALTHCHECK
-compose.yaml         LOCAL development only
-deploy/local/        Prometheus + Grafana config for the local monitoring profile
-.github/workflows/   ci.yml: lint + tests only
+app/                     FastAPI service (+ signed-URL endpoint, LB trace id in logs)
+tests/                   unit tests + variant / password-policy / manifest tests
+infra/bootstrap/         one-time: state bucket, Artifact Registry, CI identity (WIF), budget
+infra/envs/prod/         the platform; terraform.tfvars = my variant (no secrets)
+infra/modules/           network · security · storage · gke · database · monitoring
+k8s/rbac|platform|app/   Kubernetes manifests (rendered from k8s/platform.env)
+scripts/                 deploy, rollback, k8s bootstrap, seeding, evidence, teardown
+scripts/drills/          node / zone / self-healing / DB failover / restore / roles / network tests
+loadtest/                k6 lunch-peak scenario
+docs/                    REPORT.md, RUNBOOK.ru.md (step-by-step), ADRs, diagram, evidence/
+.github/workflows/       ci.yml (lint→test→scan→build→push→deploy), rollback.yml
 ```
 
-## What is deliberately left for you
+## Deploy (short version — full guide: [docs/RUNBOOK.ru.md](docs/RUNBOOK.ru.md))
 
-The template stops at "runs on my laptop". Your project adds, depending on your
-course and variant:
+```bash
+gcloud auth login && gcloud auth application-default login
+make bootstrap-tf                 # once: APIs, state bucket, registry, CI identity, budget
+./scripts/set-github-vars.sh true # GitHub Actions variables (identifiers, not secrets)
+make apply                        # platform (~20 min)
+./scripts/k8s-bootstrap.sh        # namespace, RBAC, DB endpoint (human admin)
+gh workflow run ci --ref main     # build → scan → push → deploy
+./scripts/seed-menu.sh            # today's menu
+./scripts/teardown.sh             # ALWAYS after a session (budget $15)
+```
 
-- **Infrastructure as code** (Terraform) for your cloud: AWS **or** GCP.
-- **Networking**: your own VPC, subnets and firewall rules; the database is
-  never reachable from the internet.
-- **Orchestration**: Kubernetes manifests or a Helm chart (Deployment,
-  Service, Ingress, probes using `/healthz` and `/readyz`, resource limits,
-  autoscaling), or the platform your variant requires.
-- **Database**: your own PostgreSQL / MySQL (and ClickHouse if your variant
-  has it) with separate roles (`admin`, `app_rw`, `app_ro`), a password policy
-  and backups. Start from `app/sql/`, then harden it.
-- **Secrets**: a cloud secret manager (AWS Secrets Manager / SSM Parameter
-  Store, or GCP Secret Manager), delivered to the app as env vars or files.
-- **CI/CD**: extend `ci.yml` with image build, security checks (secret scan,
-  image scan, dependency audit, password policy), push to a registry, deploy
-  and rollback.
-- **Monitoring and logging**: scrape `/metrics`, dashboards, alert rules,
-  central collection of the JSON logs.
+Local development (MySQL like production): `cp .env.example .env`, switch `DB_URL` to the MySQL line,
+`docker compose --profile mysql up --build`.
 
-Keep the app code mostly as it is: you're graded on how you build, ship, secure
-and run it, not on new features.
+## Lessons learned
+
+- GCP firewall source tags/service accounts do not match pod alias IPs → DB access is defined by the pod range,
+  backed by a deny-by-default firewall policy evaluated before the VPC rules.
+- Splitting Terraform into a long-lived bootstrap and a disposable platform makes destroy/apply safe (state, registry,
+  CI identity survive) and keeps the bill tiny.
+- A selector-less Service + EndpointSlice turns DB failover into a one-line patch, measurable against the RTO.
+
+Built with help from an AI assistant (Claude) for drafting; every file is reviewed and explained in the report.

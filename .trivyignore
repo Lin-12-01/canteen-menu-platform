@@ -1,0 +1,4 @@
+# Accepted IaC/image findings. Every entry must have a row in the findings table
+# (REPORT.md section 10) with the reason. Add IDs only after triage.
+# Example:
+# AVD-GCP-0061   # GKE control-plane authorized networks: CI runs on GitHub-hosted runners (accepted, IAM-protected)

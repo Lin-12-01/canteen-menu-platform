@@ -1,0 +1,69 @@
+# Internet -> Google external Application LB (global anycast IP, 80/443 only)
+#          -> container-native NEG (pod IPs in both zones) -> pod :8000
+apiVersion: cloud.google.com/v1
+kind: BackendConfig
+metadata:
+  name: canteen-menu
+  namespace: ${NAMESPACE}
+spec:
+  healthCheck: # the LB itself checks /readyz on every pod
+    type: HTTP
+    requestPath: /readyz
+    port: 8000
+    checkIntervalSec: 5
+    timeoutSec: 3
+    healthyThreshold: 1
+    unhealthyThreshold: 2
+  connectionDraining:
+    drainingTimeoutSec: 20
+  timeoutSec: 30
+  logging: # LB request logs -> Cloud Logging (trace id joins them to app logs)
+    enable: true
+    sampleRate: 1.0
+---
+apiVersion: networking.gke.io/v1beta1
+kind: FrontendConfig
+metadata:
+  name: canteen-menu
+  namespace: ${NAMESPACE}
+spec:
+  redirectToHttps:
+    enabled: true
+    responseCodeName: MOVED_PERMANENTLY_DEFAULT
+  sslPolicy: ${SSL_POLICY} # TLS >= 1.2, MODERN ciphers
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: canteen-menu
+  namespace: ${NAMESPACE}
+  labels:
+    app: canteen-menu
+  annotations:
+    cloud.google.com/neg: '{"ingress": true}'
+    cloud.google.com/backend-config: '{"default": "canteen-menu"}'
+spec:
+  type: ClusterIP
+  selector:
+    app: canteen-menu
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: canteen-menu
+  namespace: ${NAMESPACE}
+  annotations:
+    kubernetes.io/ingress.class: "gce" # external Application Load Balancer
+    kubernetes.io/ingress.global-static-ip-name: ${LB_IP_NAME}
+    ingress.gcp.kubernetes.io/pre-shared-cert: ${SSL_CERT_NAME}
+    networking.gke.io/v1beta1.FrontendConfig: canteen-menu
+spec:
+  defaultBackend:
+    service:
+      name: canteen-menu
+      port:
+        number: 80

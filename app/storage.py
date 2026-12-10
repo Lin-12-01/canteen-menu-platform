@@ -5,6 +5,7 @@ default chains (instance role / service account / env), which is what the
 project requires. boto3 also honours AWS_ENDPOINT_URL (moto, MinIO...).
 """
 
+from datetime import timedelta
 from pathlib import Path
 
 
@@ -23,6 +24,9 @@ class LocalStorage:
 
     def check(self) -> bool:
         return self.root.is_dir()
+
+    def signed_url(self, key: str, seconds: int) -> str | None:
+        return None  # a local folder has no URLs
 
 
 class S3Storage:
@@ -45,6 +49,11 @@ class S3Storage:
         except Exception:
             return False
 
+    def signed_url(self, key: str, seconds: int) -> str | None:
+        return self.client.generate_presigned_url(
+            "get_object", Params={"Bucket": self.bucket, "Key": key}, ExpiresIn=seconds
+        )
+
 
 class GCSStorage:
     def __init__(self, bucket: str):
@@ -63,6 +72,22 @@ class GCSStorage:
             return self.bucket.exists()
         except Exception:
             return False
+
+    def signed_url(self, key: str, seconds: int) -> str | None:
+        # On GKE with Workload Identity there is no private key file: sign through the
+        # IAM signBlob API with the pod's own service account (needs Token Creator on itself).
+        import google.auth
+        from google.auth.transport.requests import Request
+
+        credentials, _ = google.auth.default()
+        credentials.refresh(Request())
+        return self.bucket.blob(key).generate_signed_url(
+            version="v4",
+            expiration=timedelta(seconds=seconds),
+            method="GET",
+            service_account_email=getattr(credentials, "service_account_email", None),
+            access_token=credentials.token,
+        )
 
 
 def make_storage(backend: str, bucket: str):

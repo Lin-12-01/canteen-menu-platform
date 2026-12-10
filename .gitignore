@@ -18,3 +18,11 @@ data/
 # keys
 *.pem
 *.key
+# variant values ARE committed (no secrets in them), other tfvars are not
+!infra/envs/prod/terraform.tfvars
+!infra/bootstrap/terraform.tfvars
+.terraform.lock.hcl.bak
+crash.log
+# local evidence scratch files can be large; commit the ones used in the report
+docs/evidence/probe-*.txt
+!k8s/platform.env

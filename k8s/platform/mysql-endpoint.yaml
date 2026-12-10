@@ -1,0 +1,35 @@
+# The database lives on VMs, OUTSIDE the cluster. A selector-less Service gives
+# the app a stable name (mysql-primary.canteen.svc) and the EndpointSlice says
+# which VM is the primary right now. DB failover = patch this one address
+# (scripts/drills/db-failover.sh) — no DNS TTL, no app config change.
+# Applied by scripts/k8s-bootstrap.sh only; CI never touches it (so a deploy
+# cannot undo a failover).
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql-primary
+  namespace: ${NAMESPACE}
+spec:
+  ports:
+    - name: mysql
+      port: 3306
+      targetPort: 3306
+      protocol: TCP
+---
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata:
+  name: mysql-primary-1
+  namespace: ${NAMESPACE}
+  labels:
+    kubernetes.io/service-name: mysql-primary
+    endpointslice.kubernetes.io/managed-by: canteen-ops
+addressType: IPv4
+ports:
+  - name: mysql
+    port: 3306
+    protocol: TCP
+endpoints:
+  - addresses: ["${DB_PRIMARY_IP}"]
+    conditions:
+      ready: true

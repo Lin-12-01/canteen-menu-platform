@@ -86,3 +86,20 @@ def test_secrets_from_files(tmp_path, monkeypatch):
     assert s.secret_key == GOOD_KEY
     assert s.db_url == "postgresql+psycopg://app_rw:p%40ss%2Fword@db:5432/campus"
     assert s.db_engine == "postgresql"
+
+
+def test_request_id_follows_lb_trace_header(client):
+    # The GCP load balancer adds X-Cloud-Trace-Context; we reuse its id as request_id.
+    r = client.get("/healthz", headers={"x-cloud-trace-context": "abc123def456/1;o=1"})
+    assert r.headers["x-request-id"] == "abc123def456"
+    # An explicit X-Request-Id from the client still wins.
+    r = client.get("/healthz", headers={"x-request-id": "menu-demo-1", "x-cloud-trace-context": "zzz/1"})
+    assert r.headers["x-request-id"] == "menu-demo-1"
+
+
+def test_signed_url_needs_cloud_storage(client):
+    item_id = client.post("/api/items", json={"title": "Plov", "description": "450 g, 1200 KZT"}).json()["id"]
+    assert client.get(f"/api/items/{item_id}/attachment-url").status_code == 404  # no file yet
+    client.post(f"/api/items/{item_id}/attachment", files={"file": ("plov.jpg", b"img", "image/jpeg")})
+    assert client.get(f"/api/items/{item_id}/attachment-url").status_code == 501  # local backend
+    assert client.get(f"/api/items/{item_id}/attachment-url?ttl=5").status_code == 422  # below 30 s

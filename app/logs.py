@@ -13,12 +13,15 @@ class JsonFormatter(logging.Formatter):
         data = {
             "ts": datetime.now(UTC).isoformat(timespec="milliseconds"),
             "level": record.levelname,
+            "severity": record.levelname,  # Cloud Logging reads this field
             "logger": record.name,
             "msg": record.getMessage(),
         }
         for key in EXTRA_FIELDS:
             if hasattr(record, key):
                 data[key] = getattr(record, key)
+        if hasattr(record, "trace"):  # Cloud Logging links this line to the LB request log
+            data["logging.googleapis.com/trace"] = record.trace
         if record.exc_info:
             data["exc"] = self.formatException(record.exc_info)
         return json.dumps(data, ensure_ascii=False)

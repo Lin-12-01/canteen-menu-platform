@@ -1,0 +1,127 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: canteen-menu
+  namespace: ${NAMESPACE}
+  labels:
+    app: canteen-menu
+  annotations:
+    kubernetes.io/change-cause: "deploy ${IMAGE_TAG}"
+spec:
+  # >= 2 always. deploy.sh renders the CURRENT count (HPA may have scaled up), so a
+  # deploy never shrinks the Deployment during a meal peak; the HPA owns it afterwards.
+  replicas: ${REPLICAS}
+  revisionHistoryLimit: 10
+  minReadySeconds: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0 # never below the current capacity during a rollout
+  selector:
+    matchLabels:
+      app: canteen-menu
+  template:
+    metadata:
+      labels:
+        app: canteen-menu
+        version: "${IMAGE_TAG}"
+    spec:
+      serviceAccountName: canteen-menu
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 40
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      # Spread replicas over both zones (hard) and over nodes (soft).
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              app: canteen-menu
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: canteen-menu
+      containers:
+        - name: app
+          image: ${IMAGE}
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: canteen-menu-config
+          env:
+            - name: APP_VERSION
+              value: "${IMAGE_TAG}"
+            - name: GIT_SHA
+              value: "${IMAGE_TAG}"
+            - name: SECRET_KEY_FILE
+              value: /var/run/secrets/canteen/secret-key
+            - name: DB_PASSWORD_FILE
+              value: /var/run/secrets/canteen/db-password
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 2
+            failureThreshold: 30
+          livenessProbe: # process alive (no dependencies)
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+          readinessProbe: # DB + bucket reachable, else out of the LB
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 2
+          lifecycle:
+            preStop: # let the LB stop sending traffic before uvicorn exits
+              exec:
+                command: ["sleep", "15"]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: secrets
+              mountPath: /var/run/secrets/canteen
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+            - name: data
+              mountPath: /app/data
+      volumes:
+        - name: secrets
+          secret:
+            secretName: canteen-menu-secrets
+            defaultMode: 0440 # root:10001 (fsGroup) -> readable by the app group only
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi
+        - name: data
+          emptyDir:
+            sizeLimit: 64Mi
