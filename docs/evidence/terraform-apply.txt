@@ -1,81 +1,81 @@
 [0m[1mmodule.network.tls_private_key.lb: Refreshing state... [id=99e395e81a147c4b3ef5044ccd26254dc5edddc5][0m
+[0m[1mmodule.security.random_password.db["admin"]: Refreshing state... [id=none][0m
+[0m[1mmodule.security.random_password.db["app-rw"]: Refreshing state... [id=none][0m
 [0m[1mmodule.security.random_password.secret_key: Refreshing state... [id=none][0m
 [0m[1mmodule.security.random_password.db["app-ro"]: Refreshing state... [id=none][0m
 [0m[1mmodule.security.random_password.db["repl"]: Refreshing state... [id=none][0m
-[0m[1mmodule.security.random_password.db["admin"]: Refreshing state... [id=none][0m
-[0m[1mmodule.security.random_password.db["app-rw"]: Refreshing state... [id=none][0m
-[0m[1mmodule.monitoring.google_logging_project_exclusion.probes: Refreshing state... [id=projects/ci-karim-assimov-5235/exclusions/ci-karim-assimov-5235-drop-probe-logs][0m
-[0m[1mmodule.network.google_compute_network.vpc: Refreshing state... [id=projects/ci-karim-assimov-5235/global/networks/ci-karim-assimov-5235-vpc][0m
 [0m[1mmodule.security.google_service_account.db: Refreshing state... [id=projects/ci-karim-assimov-5235/serviceAccounts/ci-karim-assimov-5235-db@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
-[0m[1mmodule.security.google_service_account.app: Refreshing state... [id=projects/ci-karim-assimov-5235/serviceAccounts/ci-karim-assimov-5235-app@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
-[0m[1mmodule.security.google_secret_manager_secret.db["app-ro"]: Refreshing state... [id=projects/ci-karim-assimov-5235/secrets/ci-karim-assimov-5235-mysql-app-ro][0m
-[0m[1mmodule.monitoring.google_monitoring_notification_channel.email: Refreshing state... [id=projects/ci-karim-assimov-5235/notificationChannels/12762293428428162547][0m
-[0m[1mmodule.network.google_compute_network_firewall_policy.db_guard: Refreshing state... [id=projects/ci-karim-assimov-5235/global/firewallPolicies/ci-karim-assimov-5235-db-guard][0m
-[0m[1mmodule.security.google_secret_manager_secret.db["app-rw"]: Refreshing state... [id=projects/ci-karim-assimov-5235/secrets/ci-karim-assimov-5235-mysql-app-rw][0m
-[0m[1mmodule.security.google_secret_manager_secret.db["repl"]: Refreshing state... [id=projects/ci-karim-assimov-5235/secrets/ci-karim-assimov-5235-mysql-repl][0m
-[0m[1mmodule.security.google_secret_manager_secret.db["admin"]: Refreshing state... [id=projects/ci-karim-assimov-5235/secrets/ci-karim-assimov-5235-mysql-admin][0m
-[0m[1mmodule.security.google_service_account.nodes: Refreshing state... [id=projects/ci-karim-assimov-5235/serviceAccounts/ci-karim-assimov-5235-nodes@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
 [0m[1mmodule.network.google_compute_global_address.lb: Refreshing state... [id=projects/ci-karim-assimov-5235/global/addresses/ci-karim-assimov-5235-lb-ip][0m
-[0m[1mmodule.security.google_secret_manager_secret.secret_key: Refreshing state... [id=projects/ci-karim-assimov-5235/secrets/ci-karim-assimov-5235-app-secret-key][0m
+[0m[1mmodule.security.google_service_account.nodes: Refreshing state... [id=projects/ci-karim-assimov-5235/serviceAccounts/ci-karim-assimov-5235-nodes@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
+[0m[1mmodule.security.google_service_account.app: Refreshing state... [id=projects/ci-karim-assimov-5235/serviceAccounts/ci-karim-assimov-5235-app@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
+[0m[1mmodule.network.google_compute_network.vpc: Refreshing state... [id=projects/ci-karim-assimov-5235/global/networks/ci-karim-assimov-5235-vpc][0m
+[0m[1mmodule.network.google_compute_network_firewall_policy.db_guard: Refreshing state... [id=projects/ci-karim-assimov-5235/global/firewallPolicies/ci-karim-assimov-5235-db-guard][0m
+[0m[1mmodule.security.google_secret_manager_secret.db["app-ro"]: Refreshing state... [id=projects/ci-karim-assimov-5235/secrets/ci-karim-assimov-5235-mysql-app-ro][0m
+[0m[1mmodule.security.google_secret_manager_secret.db["app-rw"]: Refreshing state... [id=projects/ci-karim-assimov-5235/secrets/ci-karim-assimov-5235-mysql-app-rw][0m
 [0m[1mmodule.storage.google_storage_bucket.backups: Refreshing state... [id=ci-karim-assimov-5235-backups][0m
-[0m[1mmodule.network.google_compute_ssl_policy.tls12: Refreshing state... [id=projects/ci-karim-assimov-5235/global/sslPolicies/ci-karim-assimov-5235-tls12][0m
 [0m[1mmodule.storage.google_storage_bucket.files: Refreshing state... [id=ci-karim-assimov-5235-files][0m
-[0m[1mmodule.security.google_secret_manager_secret_iam_member.ci_reads_app_rw: Refreshing state... [id=projects/ci-karim-assimov-5235/secrets/ci-karim-assimov-5235-mysql-app-rw/roles/secretmanager.secretAccessor/serviceAccount:ci-karim-assimov-5235-ci@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
-[0m[1mmodule.security.google_secret_manager_secret_version.db["repl"]: Refreshing state... [id=projects/344987050772/secrets/ci-karim-assimov-5235-mysql-repl/versions/1][0m
-[0m[1mmodule.security.google_secret_manager_secret_version.db["app-ro"]: Refreshing state... [id=projects/344987050772/secrets/ci-karim-assimov-5235-mysql-app-ro/versions/1][0m
-[0m[1mmodule.security.google_secret_manager_secret_version.db["app-rw"]: Refreshing state... [id=projects/344987050772/secrets/ci-karim-assimov-5235-mysql-app-rw/versions/1][0m
-[0m[1mmodule.security.google_secret_manager_secret_version.db["admin"]: Refreshing state... [id=projects/344987050772/secrets/ci-karim-assimov-5235-mysql-admin/versions/1][0m
-[0m[1mmodule.network.google_compute_network_firewall_policy_rule.db_mysql: Refreshing state... [id=projects/ci-karim-assimov-5235/global/firewallPolicies/ci-karim-assimov-5235-db-guard/rules/1000][0m
-[0m[1mmodule.network.google_compute_network_firewall_policy_rule.db_iap: Refreshing state... [id=projects/ci-karim-assimov-5235/global/firewallPolicies/ci-karim-assimov-5235-db-guard/rules/1010][0m
-[0m[1mmodule.network.google_compute_network_firewall_policy_rule.db_deny: Refreshing state... [id=projects/ci-karim-assimov-5235/global/firewallPolicies/ci-karim-assimov-5235-db-guard/rules/65000][0m
-[0m[1mmodule.network.google_compute_network_firewall_policy_association.db_guard: Refreshing state... [id=projects/ci-karim-assimov-5235/global/firewallPolicies/ci-karim-assimov-5235-db-guard/associations/ci-karim-assimov-5235-db-guard-vpc][0m
-[0m[1mmodule.network.google_compute_firewall.lb_to_app: Refreshing state... [id=projects/ci-karim-assimov-5235/global/firewalls/ci-karim-assimov-5235-allow-lb-to-app][0m
-[0m[1mmodule.network.google_compute_subnetwork.db: Refreshing state... [id=projects/ci-karim-assimov-5235/regions/europe-west1/subnetworks/ci-karim-assimov-5235-db][0m
-[0m[1mmodule.network.google_compute_firewall.iap_ssh: Refreshing state... [id=projects/ci-karim-assimov-5235/global/firewalls/ci-karim-assimov-5235-allow-iap-ssh][0m
-[0m[1mmodule.network.google_compute_subnetwork.app: Refreshing state... [id=projects/ci-karim-assimov-5235/regions/europe-west1/subnetworks/ci-karim-assimov-5235-app][0m
+[0m[1mmodule.security.google_secret_manager_secret.db["repl"]: Refreshing state... [id=projects/ci-karim-assimov-5235/secrets/ci-karim-assimov-5235-mysql-repl][0m
+[0m[1mmodule.monitoring.google_monitoring_notification_channel.email: Refreshing state... [id=projects/ci-karim-assimov-5235/notificationChannels/12762293428428162547][0m
+[0m[1mmodule.network.google_compute_ssl_policy.tls12: Refreshing state... [id=projects/ci-karim-assimov-5235/global/sslPolicies/ci-karim-assimov-5235-tls12][0m
+[0m[1mmodule.security.google_secret_manager_secret.db["admin"]: Refreshing state... [id=projects/ci-karim-assimov-5235/secrets/ci-karim-assimov-5235-mysql-admin][0m
+[0m[1mmodule.security.google_secret_manager_secret.secret_key: Refreshing state... [id=projects/ci-karim-assimov-5235/secrets/ci-karim-assimov-5235-app-secret-key][0m
+[0m[1mmodule.monitoring.google_logging_project_exclusion.probes: Refreshing state... [id=projects/ci-karim-assimov-5235/exclusions/ci-karim-assimov-5235-drop-probe-logs][0m
+[0m[1mmodule.security.google_service_account_iam_member.app_signs_urls: Refreshing state... [id=projects/ci-karim-assimov-5235/serviceAccounts/ci-karim-assimov-5235-app@ci-karim-assimov-5235.iam.gserviceaccount.com/roles/iam.serviceAccountTokenCreator/serviceAccount:ci-karim-assimov-5235-app@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
 [0m[1mmodule.network.google_compute_firewall.deny_all_ingress: Refreshing state... [id=projects/ci-karim-assimov-5235/global/firewalls/ci-karim-assimov-5235-deny-all-ingress][0m
-[0m[1mmodule.network.google_compute_subnetwork.public: Refreshing state... [id=projects/ci-karim-assimov-5235/regions/europe-west1/subnetworks/ci-karim-assimov-5235-public][0m
+[0m[1mmodule.network.google_compute_firewall.lb_to_app: Refreshing state... [id=projects/ci-karim-assimov-5235/global/firewalls/ci-karim-assimov-5235-allow-lb-to-app][0m
+[0m[1mmodule.network.google_compute_subnetwork.app: Refreshing state... [id=projects/ci-karim-assimov-5235/regions/europe-west1/subnetworks/ci-karim-assimov-5235-app][0m
+[0m[1mmodule.network.google_compute_subnetwork.db: Refreshing state... [id=projects/ci-karim-assimov-5235/regions/europe-west1/subnetworks/ci-karim-assimov-5235-db][0m
 [0m[1mmodule.network.google_compute_router.router: Refreshing state... [id=projects/ci-karim-assimov-5235/regions/europe-west1/routers/ci-karim-assimov-5235-router][0m
-[0m[1mmodule.security.google_secret_manager_secret_iam_member.ci_reads_secret_key: Refreshing state... [id=projects/ci-karim-assimov-5235/secrets/ci-karim-assimov-5235-app-secret-key/roles/secretmanager.secretAccessor/serviceAccount:ci-karim-assimov-5235-ci@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
-[0m[1mmodule.security.google_secret_manager_secret_version.secret_key: Refreshing state... [id=projects/344987050772/secrets/ci-karim-assimov-5235-app-secret-key/versions/1][0m
+[0m[1mmodule.network.google_compute_subnetwork.public: Refreshing state... [id=projects/ci-karim-assimov-5235/regions/europe-west1/subnetworks/ci-karim-assimov-5235-public][0m
+[0m[1mmodule.network.google_compute_firewall.iap_ssh: Refreshing state... [id=projects/ci-karim-assimov-5235/global/firewalls/ci-karim-assimov-5235-allow-iap-ssh][0m
 [0m[1mmodule.network.tls_self_signed_cert.lb: Refreshing state... [id=3613185712604291749124359383899239354][0m
-[0m[1mmodule.monitoring.google_monitoring_alert_policy.db_disk: Refreshing state... [id=projects/ci-karim-assimov-5235/alertPolicies/7733107521446556781][0m
+[0m[1mmodule.network.google_compute_network_firewall_policy_rule.db_deny: Refreshing state... [id=projects/ci-karim-assimov-5235/global/firewallPolicies/ci-karim-assimov-5235-db-guard/rules/65000][0m
+[0m[1mmodule.network.google_compute_network_firewall_policy_rule.db_iap: Refreshing state... [id=projects/ci-karim-assimov-5235/global/firewallPolicies/ci-karim-assimov-5235-db-guard/rules/1010][0m
+[0m[1mmodule.network.google_compute_network_firewall_policy_association.db_guard: Refreshing state... [id=projects/ci-karim-assimov-5235/global/firewallPolicies/ci-karim-assimov-5235-db-guard/associations/ci-karim-assimov-5235-db-guard-vpc][0m
+[0m[1mmodule.network.google_compute_network_firewall_policy_rule.db_mysql: Refreshing state... [id=projects/ci-karim-assimov-5235/global/firewallPolicies/ci-karim-assimov-5235-db-guard/rules/1000][0m
 [0m[1mmodule.security.google_artifact_registry_repository_iam_member.nodes_pull: Refreshing state... [id=projects/ci-karim-assimov-5235/locations/europe-west1/repositories/ci-karim-assimov-5235/roles/artifactregistry.reader/serviceAccount:ci-karim-assimov-5235-nodes@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
-[0m[1mmodule.security.google_project_iam_member.nodes["roles/monitoring.viewer"]: Refreshing state... [id=ci-karim-assimov-5235/roles/monitoring.viewer/serviceAccount:ci-karim-assimov-5235-nodes@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
-[0m[1mmodule.security.google_project_iam_member.nodes["roles/logging.logWriter"]: Refreshing state... [id=ci-karim-assimov-5235/roles/logging.logWriter/serviceAccount:ci-karim-assimov-5235-nodes@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
-[0m[1mmodule.security.google_project_iam_member.nodes["roles/monitoring.metricWriter"]: Refreshing state... [id=ci-karim-assimov-5235/roles/monitoring.metricWriter/serviceAccount:ci-karim-assimov-5235-nodes@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
-[0m[1mmodule.security.google_project_iam_member.nodes["roles/autoscaling.metricsWriter"]: Refreshing state... [id=ci-karim-assimov-5235/roles/autoscaling.metricsWriter/serviceAccount:ci-karim-assimov-5235-nodes@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
-[0m[1mmodule.security.google_project_iam_member.nodes["roles/stackdriver.resourceMetadata.writer"]: Refreshing state... [id=ci-karim-assimov-5235/roles/stackdriver.resourceMetadata.writer/serviceAccount:ci-karim-assimov-5235-nodes@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
-[0m[1mmodule.security.google_project_iam_member.db["roles/logging.logWriter"]: Refreshing state... [id=ci-karim-assimov-5235/roles/logging.logWriter/serviceAccount:ci-karim-assimov-5235-db@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
 [0m[1mmodule.security.google_project_iam_member.db["roles/monitoring.metricWriter"]: Refreshing state... [id=ci-karim-assimov-5235/roles/monitoring.metricWriter/serviceAccount:ci-karim-assimov-5235-db@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
+[0m[1mmodule.security.google_project_iam_member.db["roles/logging.logWriter"]: Refreshing state... [id=ci-karim-assimov-5235/roles/logging.logWriter/serviceAccount:ci-karim-assimov-5235-db@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
+[0m[1mmodule.security.google_project_iam_member.nodes["roles/autoscaling.metricsWriter"]: Refreshing state... [id=ci-karim-assimov-5235/roles/autoscaling.metricsWriter/serviceAccount:ci-karim-assimov-5235-nodes@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
+[0m[1mmodule.security.google_project_iam_member.nodes["roles/monitoring.viewer"]: Refreshing state... [id=ci-karim-assimov-5235/roles/monitoring.viewer/serviceAccount:ci-karim-assimov-5235-nodes@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
+[0m[1mmodule.security.google_project_iam_member.nodes["roles/stackdriver.resourceMetadata.writer"]: Refreshing state... [id=ci-karim-assimov-5235/roles/stackdriver.resourceMetadata.writer/serviceAccount:ci-karim-assimov-5235-nodes@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
+[0m[1mmodule.security.google_project_iam_member.nodes["roles/monitoring.metricWriter"]: Refreshing state... [id=ci-karim-assimov-5235/roles/monitoring.metricWriter/serviceAccount:ci-karim-assimov-5235-nodes@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
+[0m[1mmodule.security.google_project_iam_member.nodes["roles/logging.logWriter"]: Refreshing state... [id=ci-karim-assimov-5235/roles/logging.logWriter/serviceAccount:ci-karim-assimov-5235-nodes@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
+[0m[1mmodule.security.google_secret_manager_secret_version.secret_key: Refreshing state... [id=projects/344987050772/secrets/ci-karim-assimov-5235-app-secret-key/versions/1][0m
+[0m[1mmodule.security.google_secret_manager_secret_iam_member.ci_reads_app_rw: Refreshing state... [id=projects/ci-karim-assimov-5235/secrets/ci-karim-assimov-5235-mysql-app-rw/roles/secretmanager.secretAccessor/serviceAccount:ci-karim-assimov-5235-ci@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
 [0m[1mmodule.security.google_secret_manager_secret_iam_member.db_reads_db_secrets["app-ro"]: Refreshing state... [id=projects/ci-karim-assimov-5235/secrets/ci-karim-assimov-5235-mysql-app-ro/roles/secretmanager.secretAccessor/serviceAccount:ci-karim-assimov-5235-db@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
+[0m[1mmodule.security.google_secret_manager_secret_iam_member.db_reads_db_secrets["repl"]: Refreshing state... [id=projects/ci-karim-assimov-5235/secrets/ci-karim-assimov-5235-mysql-repl/roles/secretmanager.secretAccessor/serviceAccount:ci-karim-assimov-5235-db@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
 [0m[1mmodule.security.google_secret_manager_secret_iam_member.db_reads_db_secrets["admin"]: Refreshing state... [id=projects/ci-karim-assimov-5235/secrets/ci-karim-assimov-5235-mysql-admin/roles/secretmanager.secretAccessor/serviceAccount:ci-karim-assimov-5235-db@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
 [0m[1mmodule.security.google_secret_manager_secret_iam_member.db_reads_db_secrets["app-rw"]: Refreshing state... [id=projects/ci-karim-assimov-5235/secrets/ci-karim-assimov-5235-mysql-app-rw/roles/secretmanager.secretAccessor/serviceAccount:ci-karim-assimov-5235-db@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
-[0m[1mmodule.security.google_secret_manager_secret_iam_member.db_reads_db_secrets["repl"]: Refreshing state... [id=projects/ci-karim-assimov-5235/secrets/ci-karim-assimov-5235-mysql-repl/roles/secretmanager.secretAccessor/serviceAccount:ci-karim-assimov-5235-db@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
-[0m[1mmodule.security.google_service_account_iam_member.app_signs_urls: Refreshing state... [id=projects/ci-karim-assimov-5235/serviceAccounts/ci-karim-assimov-5235-app@ci-karim-assimov-5235.iam.gserviceaccount.com/roles/iam.serviceAccountTokenCreator/serviceAccount:ci-karim-assimov-5235-app@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
+[0m[1mmodule.security.google_secret_manager_secret_version.db["app-ro"]: Refreshing state... [id=projects/344987050772/secrets/ci-karim-assimov-5235-mysql-app-ro/versions/1][0m
+[0m[1mmodule.security.google_secret_manager_secret_iam_member.ci_reads_secret_key: Refreshing state... [id=projects/ci-karim-assimov-5235/secrets/ci-karim-assimov-5235-app-secret-key/roles/secretmanager.secretAccessor/serviceAccount:ci-karim-assimov-5235-ci@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
+[0m[1mmodule.security.google_secret_manager_secret_version.db["admin"]: Refreshing state... [id=projects/344987050772/secrets/ci-karim-assimov-5235-mysql-admin/versions/1][0m
+[0m[1mmodule.security.google_secret_manager_secret_version.db["app-rw"]: Refreshing state... [id=projects/344987050772/secrets/ci-karim-assimov-5235-mysql-app-rw/versions/1][0m
+[0m[1mmodule.security.google_secret_manager_secret_version.db["repl"]: Refreshing state... [id=projects/344987050772/secrets/ci-karim-assimov-5235-mysql-repl/versions/1][0m
 [0m[1mmodule.network.google_compute_ssl_certificate.lb: Refreshing state... [id=projects/ci-karim-assimov-5235/global/sslCertificates/ci-karim-assimov-5235-cert][0m
+[0m[1mmodule.storage.google_storage_bucket_iam_member.app_bucket_meta: Refreshing state... [id=b/ci-karim-assimov-5235-files/roles/storage.legacyBucketReader/serviceAccount:ci-karim-assimov-5235-app@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
+[0m[1mmodule.storage.google_storage_bucket_iam_member.app_items_prefix: Refreshing state... [id=b/ci-karim-assimov-5235-files/roles/storage.objectUser/serviceAccount:ci-karim-assimov-5235-app@ci-karim-assimov-5235.iam.gserviceaccount.com/items-prefix-only/read/write only objects under items//resource.name.startsWith("projects/_/buckets/ci-karim-assimov-5235-files/objects/items/")][0m
 [0m[1mmodule.network.google_compute_router_nat.nat: Refreshing state... [id=ci-karim-assimov-5235/europe-west1/ci-karim-assimov-5235-router/ci-karim-assimov-5235-nat][0m
+[0m[1mmodule.monitoring.google_monitoring_alert_policy.db_disk: Refreshing state... [id=projects/ci-karim-assimov-5235/alertPolicies/7733107521446556781][0m
+[0m[1mmodule.network.google_compute_firewall.app_to_db: Refreshing state... [id=projects/ci-karim-assimov-5235/global/firewalls/ci-karim-assimov-5235-allow-app-to-db][0m
+[0m[1mmodule.network.google_compute_firewall.db_replication: Refreshing state... [id=projects/ci-karim-assimov-5235/global/firewalls/ci-karim-assimov-5235-allow-db-replication][0m
 [0m[1mmodule.storage.google_storage_bucket_iam_member.db_backup_write: Refreshing state... [id=b/ci-karim-assimov-5235-backups/roles/storage.objectCreator/serviceAccount:ci-karim-assimov-5235-db@ci-karim-assimov-5235.iam.gserviceaccount.com/mysql-prefix-only//resource.name.startsWith("projects/_/buckets/ci-karim-assimov-5235-backups/objects/mysql/")][0m
 [0m[1mmodule.storage.google_storage_bucket_iam_member.db_backup_read: Refreshing state... [id=b/ci-karim-assimov-5235-backups/roles/storage.objectViewer/serviceAccount:ci-karim-assimov-5235-db@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
-[0m[1mmodule.network.google_compute_firewall.db_replication: Refreshing state... [id=projects/ci-karim-assimov-5235/global/firewalls/ci-karim-assimov-5235-allow-db-replication][0m
-[0m[1mmodule.network.google_compute_firewall.app_to_db: Refreshing state... [id=projects/ci-karim-assimov-5235/global/firewalls/ci-karim-assimov-5235-allow-app-to-db][0m
-[0m[1mmodule.storage.google_storage_bucket_iam_member.app_items_prefix: Refreshing state... [id=b/ci-karim-assimov-5235-files/roles/storage.objectUser/serviceAccount:ci-karim-assimov-5235-app@ci-karim-assimov-5235.iam.gserviceaccount.com/items-prefix-only/read/write only objects under items//resource.name.startsWith("projects/_/buckets/ci-karim-assimov-5235-files/objects/items/")][0m
-[0m[1mmodule.storage.google_storage_bucket_iam_member.app_bucket_meta: Refreshing state... [id=b/ci-karim-assimov-5235-files/roles/storage.legacyBucketReader/serviceAccount:ci-karim-assimov-5235-app@ci-karim-assimov-5235.iam.gserviceaccount.com][0m
 [0m[1mmodule.gke.google_container_cluster.this: Refreshing state... [id=projects/ci-karim-assimov-5235/locations/europe-west1-b/clusters/ci-karim-assimov-5235-gke][0m
-[0m[1mmodule.gke.google_service_account_iam_member.app_workload_identity: Refreshing state... [id=projects/ci-karim-assimov-5235/serviceAccounts/ci-karim-assimov-5235-app@ci-karim-assimov-5235.iam.gserviceaccount.com/roles/iam.workloadIdentityUser/serviceAccount:ci-karim-assimov-5235.svc.id.goog[canteen/canteen-menu]][0m
-[0m[1mmodule.gke.google_container_node_pool.app: Refreshing state... [id=projects/ci-karim-assimov-5235/locations/europe-west1-b/clusters/ci-karim-assimov-5235-gke/nodePools/ci-karim-assimov-5235-pool][0m
-[0m[1mmodule.monitoring.google_monitoring_dashboard.platform: Refreshing state... [id=projects/344987050772/dashboards/b791fcbb-3c1b-4803-a3e5-0d9967fc410d][0m
-[0m[1mmodule.monitoring.google_monitoring_alert_policy.cpu: Refreshing state... [id=projects/ci-karim-assimov-5235/alertPolicies/7612967479360054484][0m
-[0m[1mmodule.database.google_compute_resource_policy.snapshots: Refreshing state... [id=projects/ci-karim-assimov-5235/regions/europe-west1/resourcePolicies/ci-karim-assimov-5235-mysql-snapshots][0m
-[0m[1mmodule.database.google_compute_address.mysql["replica"]: Refreshing state... [id=projects/ci-karim-assimov-5235/regions/europe-west1/addresses/ci-karim-assimov-5235-mysql-replica-ip][0m
 [0m[1mmodule.database.google_compute_address.mysql["primary"]: Refreshing state... [id=projects/ci-karim-assimov-5235/regions/europe-west1/addresses/ci-karim-assimov-5235-mysql-primary-ip][0m
+[0m[1mmodule.database.google_compute_address.mysql["replica"]: Refreshing state... [id=projects/ci-karim-assimov-5235/regions/europe-west1/addresses/ci-karim-assimov-5235-mysql-replica-ip][0m
+[0m[1mmodule.database.google_compute_resource_policy.snapshots: Refreshing state... [id=projects/ci-karim-assimov-5235/regions/europe-west1/resourcePolicies/ci-karim-assimov-5235-mysql-snapshots][0m
 [0m[1mmodule.database.google_compute_disk.data["primary"]: Refreshing state... [id=projects/ci-karim-assimov-5235/zones/europe-west1-b/disks/ci-karim-assimov-5235-mysql-primary-data][0m
 [0m[1mmodule.database.google_compute_disk.data["replica"]: Refreshing state... [id=projects/ci-karim-assimov-5235/zones/europe-west1-c/disks/ci-karim-assimov-5235-mysql-replica-data][0m
 [0m[1mmodule.database.google_compute_instance_template.mysql: Refreshing state... [id=projects/ci-karim-assimov-5235/global/instanceTemplates/ci-karim-assimov-5235-mysql-20261210211548936500000001][0m
+[0m[1mmodule.gke.google_service_account_iam_member.app_workload_identity: Refreshing state... [id=projects/ci-karim-assimov-5235/serviceAccounts/ci-karim-assimov-5235-app@ci-karim-assimov-5235.iam.gserviceaccount.com/roles/iam.workloadIdentityUser/serviceAccount:ci-karim-assimov-5235.svc.id.goog[canteen/canteen-menu]][0m
+[0m[1mmodule.monitoring.google_monitoring_dashboard.platform: Refreshing state... [id=projects/344987050772/dashboards/b791fcbb-3c1b-4803-a3e5-0d9967fc410d][0m
+[0m[1mmodule.gke.google_container_node_pool.app: Refreshing state... [id=projects/ci-karim-assimov-5235/locations/europe-west1-b/clusters/ci-karim-assimov-5235-gke/nodePools/ci-karim-assimov-5235-pool][0m
+[0m[1mmodule.monitoring.google_monitoring_alert_policy.cpu: Refreshing state... [id=projects/ci-karim-assimov-5235/alertPolicies/7612967479360054484][0m
 [0m[1mmodule.database.google_compute_disk_resource_policy_attachment.snapshots["primary"]: Refreshing state... [id=ci-karim-assimov-5235/europe-west1-b/ci-karim-assimov-5235-mysql-primary-data/ci-karim-assimov-5235-mysql-snapshots][0m
 [0m[1mmodule.database.google_compute_disk_resource_policy_attachment.snapshots["replica"]: Refreshing state... [id=ci-karim-assimov-5235/europe-west1-c/ci-karim-assimov-5235-mysql-replica-data/ci-karim-assimov-5235-mysql-snapshots][0m
-[0m[1mmodule.database.google_compute_instance_from_template.mysql["replica"]: Refreshing state... [id=projects/ci-karim-assimov-5235/zones/europe-west1-c/instances/ci-karim-assimov-5235-mysql-replica][0m
 [0m[1mmodule.database.google_compute_instance_from_template.mysql["primary"]: Refreshing state... [id=projects/ci-karim-assimov-5235/zones/europe-west1-b/instances/ci-karim-assimov-5235-mysql-primary][0m
+[0m[1mmodule.database.google_compute_instance_from_template.mysql["replica"]: Refreshing state... [id=projects/ci-karim-assimov-5235/zones/europe-west1-c/instances/ci-karim-assimov-5235-mysql-replica][0m
 
 Terraform used the selected providers to generate the following execution
 plan. Resource actions are indicated with the following symbols:
@@ -102,6 +102,25 @@ Terraform will perform the following actions:
         }
 
         [90m# (26 unchanged blocks hidden)[0m[0m
+    }
+
+[1m  # module.gke.google_container_node_pool.app[0m will be updated in-place
+[0m  [33m~[0m[0m resource "google_container_node_pool" "app" {
+        id                          = "projects/ci-karim-assimov-5235/locations/europe-west1-b/clusters/ci-karim-assimov-5235-gke/nodePools/ci-karim-assimov-5235-pool"
+        name                        = "ci-karim-assimov-5235-pool"
+        [90m# (11 unchanged attributes hidden)[0m[0m
+
+      [33m~[0m[0m node_config {
+          [33m~[0m[0m machine_type                = "e2-medium" [33m->[0m[0m "e2-standard-2"
+            tags                        = [
+                "ci-karim-assimov-5235-gke-node",
+            ]
+            [90m# (22 unchanged attributes hidden)[0m[0m
+
+            [90m# (5 unchanged blocks hidden)[0m[0m
+        }
+
+        [90m# (4 unchanged blocks hidden)[0m[0m
     }
 
 [1m  # module.monitoring.google_monitoring_dashboard.platform[0m will be updated in-place
@@ -327,48 +346,68 @@ Terraform will perform the following actions:
         [90m# (1 unchanged attribute hidden)[0m[0m
     }
 
-[1mPlan:[0m [0m0 to add, 2 to change, 0 to destroy.
-
-Changes to Outputs:
-  [33m~[0m[0m alert_policies  = [
-        "ci-karim-assimov-5235 CPU > 60%",
-      [31m-[0m[0m "ci-karim-assimov-5235 5xx > 10/min",
-      [31m-[0m[0m "ci-karim-assimov-5235 p95 latency > 0.5s",
-      [31m-[0m[0m "ci-karim-assimov-5235 app cannot reach MySQL (db_up = 0)",
-      [31m-[0m[0m "ci-karim-assimov-5235 MySQL replica lag > 60s",
-        "ci-karim-assimov-5235 MySQL disk > 80%",
-    ]
+[1mPlan:[0m [0m0 to add, 3 to change, 0 to destroy.
 [0m[1mmodule.gke.google_container_cluster.this: Modifying... [id=projects/ci-karim-assimov-5235/locations/europe-west1-b/clusters/ci-karim-assimov-5235-gke][0m[0m
 [0m[1mmodule.gke.google_container_cluster.this: Still modifying... [id=projects/ci-karim-assimov-5235/location...1-b/clusters/ci-karim-assimov-5235-gke, 00m10s elapsed][0m[0m
-[0m[1mmodule.gke.google_container_cluster.this: Still modifying... [id=projects/ci-karim-assimov-5235/location...1-b/clusters/ci-karim-assimov-5235-gke, 00m20s elapsed][0m[0m
-[0m[1mmodule.gke.google_container_cluster.this: Still modifying... [id=projects/ci-karim-assimov-5235/location...1-b/clusters/ci-karim-assimov-5235-gke, 00m30s elapsed][0m[0m
-[0m[1mmodule.gke.google_container_cluster.this: Still modifying... [id=projects/ci-karim-assimov-5235/location...1-b/clusters/ci-karim-assimov-5235-gke, 00m40s elapsed][0m[0m
-[0m[1mmodule.gke.google_container_cluster.this: Still modifying... [id=projects/ci-karim-assimov-5235/location...1-b/clusters/ci-karim-assimov-5235-gke, 00m50s elapsed][0m[0m
-[0m[1mmodule.gke.google_container_cluster.this: Still modifying... [id=projects/ci-karim-assimov-5235/location...1-b/clusters/ci-karim-assimov-5235-gke, 01m00s elapsed][0m[0m
-[0m[1mmodule.gke.google_container_cluster.this: Still modifying... [id=projects/ci-karim-assimov-5235/location...1-b/clusters/ci-karim-assimov-5235-gke, 01m10s elapsed][0m[0m
-[0m[1mmodule.gke.google_container_cluster.this: Still modifying... [id=projects/ci-karim-assimov-5235/location...1-b/clusters/ci-karim-assimov-5235-gke, 01m20s elapsed][0m[0m
-[0m[1mmodule.gke.google_container_cluster.this: Still modifying... [id=projects/ci-karim-assimov-5235/location...1-b/clusters/ci-karim-assimov-5235-gke, 01m30s elapsed][0m[0m
-[0m[1mmodule.gke.google_container_cluster.this: Still modifying... [id=projects/ci-karim-assimov-5235/location...1-b/clusters/ci-karim-assimov-5235-gke, 01m40s elapsed][0m[0m
-[0m[1mmodule.gke.google_container_cluster.this: Still modifying... [id=projects/ci-karim-assimov-5235/location...1-b/clusters/ci-karim-assimov-5235-gke, 01m50s elapsed][0m[0m
-[0m[1mmodule.gke.google_container_cluster.this: Still modifying... [id=projects/ci-karim-assimov-5235/location...1-b/clusters/ci-karim-assimov-5235-gke, 02m00s elapsed][0m[0m
-[0m[1mmodule.gke.google_container_cluster.this: Still modifying... [id=projects/ci-karim-assimov-5235/location...1-b/clusters/ci-karim-assimov-5235-gke, 02m10s elapsed][0m[0m
-[0m[1mmodule.gke.google_container_cluster.this: Still modifying... [id=projects/ci-karim-assimov-5235/location...1-b/clusters/ci-karim-assimov-5235-gke, 02m20s elapsed][0m[0m
-[0m[1mmodule.gke.google_container_cluster.this: Still modifying... [id=projects/ci-karim-assimov-5235/location...1-b/clusters/ci-karim-assimov-5235-gke, 02m30s elapsed][0m[0m
-[0m[1mmodule.gke.google_container_cluster.this: Still modifying... [id=projects/ci-karim-assimov-5235/location...1-b/clusters/ci-karim-assimov-5235-gke, 02m40s elapsed][0m[0m
-[0m[1mmodule.gke.google_container_cluster.this: Still modifying... [id=projects/ci-karim-assimov-5235/location...1-b/clusters/ci-karim-assimov-5235-gke, 02m50s elapsed][0m[0m
-[0m[1mmodule.gke.google_container_cluster.this: Still modifying... [id=projects/ci-karim-assimov-5235/location...1-b/clusters/ci-karim-assimov-5235-gke, 03m00s elapsed][0m[0m
-[0m[1mmodule.gke.google_container_cluster.this: Still modifying... [id=projects/ci-karim-assimov-5235/location...1-b/clusters/ci-karim-assimov-5235-gke, 03m10s elapsed][0m[0m
-[0m[1mmodule.gke.google_container_cluster.this: Still modifying... [id=projects/ci-karim-assimov-5235/location...1-b/clusters/ci-karim-assimov-5235-gke, 03m20s elapsed][0m[0m
-[0m[1mmodule.gke.google_container_cluster.this: Still modifying... [id=projects/ci-karim-assimov-5235/location...1-b/clusters/ci-karim-assimov-5235-gke, 03m30s elapsed][0m[0m
-[0m[1mmodule.gke.google_container_cluster.this: Still modifying... [id=projects/ci-karim-assimov-5235/location...1-b/clusters/ci-karim-assimov-5235-gke, 03m40s elapsed][0m[0m
-[0m[1mmodule.gke.google_container_cluster.this: Still modifying... [id=projects/ci-karim-assimov-5235/location...1-b/clusters/ci-karim-assimov-5235-gke, 03m50s elapsed][0m[0m
-[0m[1mmodule.gke.google_container_cluster.this: Still modifying... [id=projects/ci-karim-assimov-5235/location...1-b/clusters/ci-karim-assimov-5235-gke, 04m00s elapsed][0m[0m
-[0m[1mmodule.gke.google_container_cluster.this: Still modifying... [id=projects/ci-karim-assimov-5235/location...1-b/clusters/ci-karim-assimov-5235-gke, 04m10s elapsed][0m[0m
-[0m[1mmodule.gke.google_container_cluster.this: Modifications complete after 4m19s [id=projects/ci-karim-assimov-5235/locations/europe-west1-b/clusters/ci-karim-assimov-5235-gke][0m
+[0m[1mmodule.gke.google_container_cluster.this: Modifications complete after 13s [id=projects/ci-karim-assimov-5235/locations/europe-west1-b/clusters/ci-karim-assimov-5235-gke][0m
 [0m[1mmodule.monitoring.google_monitoring_dashboard.platform: Modifying... [id=projects/344987050772/dashboards/b791fcbb-3c1b-4803-a3e5-0d9967fc410d][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Modifying... [id=projects/ci-karim-assimov-5235/locations/europe-west1-b/clusters/ci-karim-assimov-5235-gke/nodePools/ci-karim-assimov-5235-pool][0m[0m
 [0m[1mmodule.monitoring.google_monitoring_dashboard.platform: Modifications complete after 1s [id=projects/344987050772/dashboards/b791fcbb-3c1b-4803-a3e5-0d9967fc410d][0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 00m10s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 00m20s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 00m30s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 00m40s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 00m50s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 01m00s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 01m10s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 01m20s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 01m30s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 01m40s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 01m50s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 02m00s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 02m10s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 02m20s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 02m30s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 02m40s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 02m50s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 03m00s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 03m10s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 03m20s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 03m30s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 03m40s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 03m50s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 04m00s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 04m10s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 04m20s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 04m30s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 04m40s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 04m50s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 05m00s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 05m10s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 05m20s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 05m30s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 05m40s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 05m50s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 06m00s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 06m10s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 06m20s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 06m30s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 06m40s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 06m50s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 07m00s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 07m10s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 07m20s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 07m30s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 07m40s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 07m50s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 08m00s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 08m10s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 08m20s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 08m30s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Still modifying... [id=projects/ci-karim-assimov-5235/location...e/nodePools/ci-karim-assimov-5235-pool, 08m40s elapsed][0m[0m
+[0m[1mmodule.gke.google_container_node_pool.app: Modifications complete after 8m41s [id=projects/ci-karim-assimov-5235/locations/europe-west1-b/clusters/ci-karim-assimov-5235-gke/nodePools/ci-karim-assimov-5235-pool][0m
 [0m[1m[32m
-Apply complete! Resources: 0 added, 2 changed, 0 destroyed.[0m
+Apply complete! Resources: 0 added, 3 changed, 0 destroyed.[0m
 [0m[1m[32m
 Outputs:
 
@@ -401,5 +440,5 @@ subnet_cidrs = {
   "public" = "10.55.0.0/24"
   "services" = "10.55.32.0/20"
 }
-2.91user 1.30system 4:40.18elapsed 1%CPU (0avgtext+0avgdata 152144maxresident)k
-2336inputs+0outputs (11major+33356minor)pagefaults 0swaps
+3.22user 0.81system 9:09.14elapsed 0%CPU (0avgtext+0avgdata 170028maxresident)k
+1776inputs+0outputs (8major+30672minor)pagefaults 0swaps
