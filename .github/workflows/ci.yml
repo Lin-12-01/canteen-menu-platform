@@ -178,7 +178,10 @@ jobs:
       - name: smoke test through the load balancer
         run: |
           source k8s/platform.env
-          IP=$(gcloud compute addresses describe "$LB_IP_NAME" --global --project "$PROJECT_ID" --format='value(address)')
+          # CI's role is container.developer only (no compute.*), so read the LB IP from the Ingress.
+          IP=$(kubectl -n "$NAMESPACE" get ingress canteen-menu -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
+          echo "LB IP: $IP"
+          test -n "$IP"
           for i in $(seq 1 30); do
             body=$(curl -sk --max-time 5 "https://$IP/info" || true)
             echo "$body" | grep -q "${{ needs.build.outputs.tag }}" && { echo "LB serves the new version: $body"; exit 0; }
