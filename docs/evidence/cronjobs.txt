@@ -1,0 +1,8 @@
+$ kubectl -n canteen get cronjob -o wide; kubectl -n canteen get jobs
+# 2026-12-10T22:17:31Z
+NAME                  SCHEDULE        TIMEZONE      SUSPEND   ACTIVE   LAST SCHEDULE   AGE   CONTAINERS   IMAGES                                                                                                                          SELECTOR
+peak-breakfast-down   45 9 * * 1-6    Asia/Almaty   False     0        <none>          36m   patch-hpa    europe-west1-docker.pkg.dev/ci-karim-assimov-5235/ci-karim-assimov-5235/canteen-menu:4803c318ebdb72db6c6458b14081353bd24ab96c   <none>
+peak-breakfast-up     45 7 * * 1-6    Asia/Almaty   False     0        <none>          36m   patch-hpa    europe-west1-docker.pkg.dev/ci-karim-assimov-5235/ci-karim-assimov-5235/canteen-menu:4803c318ebdb72db6c6458b14081353bd24ab96c   <none>
+peak-lunch-down       30 14 * * 1-6   Asia/Almaty   False     0        <none>          36m   patch-hpa    europe-west1-docker.pkg.dev/ci-karim-assimov-5235/ci-karim-assimov-5235/canteen-menu:4803c318ebdb72db6c6458b14081353bd24ab96c   <none>
+peak-lunch-up         40 11 * * 1-6   Asia/Almaty   False     0        <none>          36m   patch-hpa    europe-west1-docker.pkg.dev/ci-karim-assimov-5235/ci-karim-assimov-5235/canteen-menu:4803c318ebdb72db6c6458b14081353bd24ab96c   <none>
+No resources found in canteen namespace.

@@ -1,0 +1,3 @@
+$ curl -sk $(lb_url)/info
+# 2026-12-10T22:17:38Z
+{"app":"canteen-menu","owner":"Karim Asimov (S23067545)","version":"4803c318ebdb72db6c6458b14081353bd24ab96c","git_sha":"4803c318ebdb72db6c6458b14081353bd24ab96c","hostname":"canteen-menu-7c5855b9f-hk9b2","db_engine":"mysql","storage_backend":"gcs","analytics":false}

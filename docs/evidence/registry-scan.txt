@@ -1,0 +1,105 @@
+$ gcloud artifacts docker images list europe-west1-docker.pkg.dev/ci-karim-assimov-5235/ci-karim-assimov-5235 --show-occurrences --occurrence-filter='kind="VULNERABILITY"' --project ci-karim-assimov-5235 --format=json | head -100
+# 2026-12-10T22:18:14Z
+Note: The '--format' flag can be used to change the output format.
+Listing items under project ci-karim-assimov-5235, location europe-west1, repository ci-karim-assimov-5235.
+
+[
+  {
+    "PACKAGE_VULNERABILITY": {
+      "HIGH": [
+        {
+          "createTime": "2026-12-10T22:08:45.471949Z",
+          "kind": "VULNERABILITY",
+          "name": "projects/ci-karim-assimov-5235/locations/europe-west1/occurrences/26dfb105-5c20-4f84-ac61-eef60dd74fbd",
+          "noteName": "projects/goog-vulnz/notes/CVE-2026-54370",
+          "resourceUri": "https://europe-west1-docker.pkg.dev/ci-karim-assimov-5235/ci-karim-assimov-5235/canteen-menu@sha256:ce91a3a125f315aff501b33d0f04a97dcdd188856488183b88d2bf146de9110a",
+          "updateTime": "2026-12-10T22:08:45.471949Z",
+          "vulnerability": {
+            "cvssScore": 7.2,
+            "cvssV4": {
+              "attackComplexity": "ATTACK_COMPLEXITY_HIGH",
+              "attackRequirements": "ATTACK_REQUIREMENTS_NONE",
+              "attackVector": "ATTACK_VECTOR_LOCAL",
+              "baseScore": 7.2,
+              "exploitMaturity": "EXPLOIT_MATURITY_NOT_DEFINED",
+              "privilegesRequired": "PRIVILEGES_REQUIRED_LOW",
+              "subsequentSystemAvailabilityImpact": "IMPACT_NONE",
+              "subsequentSystemConfidentialityImpact": "IMPACT_NONE",
+              "subsequentSystemIntegrityImpact": "IMPACT_NONE",
+              "userInteraction": "USER_INTERACTION_NONE",
+              "vulnerableSystemAvailabilityImpact": "IMPACT_NONE",
+              "vulnerableSystemConfidentialityImpact": "IMPACT_HIGH",
+              "vulnerableSystemIntegrityImpact": "IMPACT_HIGH"
+            },
+            "cvssVersion": "CVSS_VERSION_4",
+            "cvssv3": {
+              "attackComplexity": "ATTACK_COMPLEXITY_HIGH",
+              "attackVector": "ATTACK_VECTOR_LOCAL",
+              "availabilityImpact": "IMPACT_NONE",
+              "baseScore": 6.3,
+              "confidentialityImpact": "IMPACT_HIGH",
+              "exploitabilityScore": 1.0,
+              "impactScore": 5.2,
+              "integrityImpact": "IMPACT_HIGH",
+              "privilegesRequired": "PRIVILEGES_REQUIRED_LOW",
+              "scope": "SCOPE_UNCHANGED",
+              "userInteraction": "USER_INTERACTION_NONE"
+            },
+            "effectiveSeverity": "HIGH",
+            "longDescription": "NIST vectors: CVSS:4.0/AV:L/AC:H/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "packageIssue": [
+              {
+                "affectedCpeUri": "cpe:/o:debian:debian_linux:13",
+                "affectedPackage": "acl",
+                "affectedVersion": {
+                  "fullName": "2.3.2-2",
+                  "kind": "NORMAL",
+                  "name": "2.3.2",
+                  "revision": "2"
+                },
+                "effectiveSeverity": "HIGH",
+                "fileLocation": [
+                  {
+                    "filePath": "/var/lib/dpkg/status",
+                    "layerDetails": {
+                      "baseImages": [
+                        {
+                          "registry": "hub.docker.com/",
+                          "repository": "debian"
+                        }
+                      ],
+                      "chainId": "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+                      "command": "# debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'",
+                      "diffId": "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698"
+                    }
+                  }
+                ],
+                "fixedCpeUri": "cpe:/o:debian:debian_linux:13",
+                "fixedPackage": "acl",
+                "fixedVersion": {
+                  "kind": "MAXIMUM"
+                },
+                "packageType": "OS"
+              }
+            ],
+            "relatedUrls": [
+              {
+                "label": "More Info",
+                "url": "https://security-tracker.debian.org/tracker/CVE-2026-54370"
+              }
+            ],
+            "severity": "HIGH",
+            "shortDescription": "CVE-2026-54370"
+          }
+        },
+        {
+          "createTime": "2026-12-10T22:08:45.471949Z",
+          "kind": "VULNERABILITY",
+          "name": "projects/ci-karim-assimov-5235/locations/europe-west1/occurrences/cc561a61-310d-41e4-870c-5c3e4c611d2b",
+          "noteName": "projects/goog-vulnz/notes/CVE-2026-9538",
+          "resourceUri": "https://europe-west1-docker.pkg.dev/ci-karim-assimov-5235/ci-karim-assimov-5235/canteen-menu@sha256:ce91a3a125f315aff501b33d0f04a97dcdd188856488183b88d2bf146de9110a",
+          "updateTime": "2026-12-10T22:08:45.471949Z",
+          "vulnerability": {
+            "cvssScore": 7.5,
+            "cvssVersion": "CVSS_VERSION_3",
+            "cvssv3": {

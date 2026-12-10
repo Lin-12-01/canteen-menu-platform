@@ -1,0 +1,118 @@
+$ gcloud compute network-firewall-policies rules list --firewall-policy ci-karim-assimov-5235-db-guard --global-firewall-policy --project ci-karim-assimov-5235 2>/dev/null || gcloud compute network-firewall-policies describe ci-karim-assimov-5235-db-guard --global --project ci-karim-assimov-5235
+# 2026-12-10T22:17:44Z
+---
+associations:
+- attachmentTarget: https://www.googleapis.com/compute/v1/projects/ci-karim-assimov-5235/global/networks/ci-karim-assimov-5235-vpc
+  name: ci-karim-assimov-5235-db-guard-vpc
+  priority: 1000
+creationTimestamp: '2026-12-10T13:14:43.810-08:00'
+description: Deny-by-default for the DB subnet; explicit allows go on to the VPC rules
+fingerprint: aB026n6Sh8g=
+id: '1468443068078663852'
+kind: compute#firewallPolicy
+name: ci-karim-assimov-5235-db-guard
+policySource: USER_DEFINED
+ruleTupleCount: 20
+rules:
+- action: goto_next
+  description: MySQL from pods and from the other DB node -> continue to VPC rules
+  direction: INGRESS
+  kind: compute#firewallPolicyRule
+  match:
+    destIpRanges:
+    - 10.55.8.0/24
+    layer4Configs:
+    - ipProtocol: tcp
+      ports:
+      - '3306'
+    srcIpRanges:
+    - 10.55.64.0/18
+    - 10.55.8.0/24
+  priority: 1000
+  ruleTupleCount: 5
+  targetType: INSTANCES
+- action: goto_next
+  description: IAP SSH -> continue to VPC rules
+  direction: INGRESS
+  kind: compute#firewallPolicyRule
+  match:
+    destIpRanges:
+    - 10.55.8.0/24
+    layer4Configs:
+    - ipProtocol: tcp
+      ports:
+      - '22'
+    srcIpRanges:
+    - 35.235.240.0/20
+  priority: 1010
+  ruleTupleCount: 4
+  targetType: INSTANCES
+- action: deny
+  description: Everything else to the DB subnet is dropped (incl. the public tier)
+  direction: INGRESS
+  enableLogging: true
+  kind: compute#firewallPolicyRule
+  match:
+    destIpRanges:
+    - 10.55.8.0/24
+    layer4Configs:
+    - ipProtocol: all
+    srcIpRanges:
+    - 0.0.0.0/0
+  priority: 65000
+  ruleTupleCount: 3
+  targetType: INSTANCES
+- action: goto_next
+  description: default egress rule
+  direction: EGRESS
+  enableLogging: false
+  kind: compute#firewallPolicyRule
+  match:
+    destIpRanges:
+    - ::/0
+    layer4Configs:
+    - ipProtocol: all
+  priority: 2147483644
+  ruleTupleCount: 2
+  targetType: INSTANCES
+- action: goto_next
+  description: default ingress rule
+  direction: INGRESS
+  enableLogging: false
+  kind: compute#firewallPolicyRule
+  match:
+    layer4Configs:
+    - ipProtocol: all
+    srcIpRanges:
+    - ::/0
+  priority: 2147483645
+  ruleTupleCount: 2
+  targetType: INSTANCES
+- action: goto_next
+  description: default egress rule
+  direction: EGRESS
+  enableLogging: false
+  kind: compute#firewallPolicyRule
+  match:
+    destIpRanges:
+    - 0.0.0.0/0
+    layer4Configs:
+    - ipProtocol: all
+  priority: 2147483646
+  ruleTupleCount: 2
+  targetType: INSTANCES
+- action: goto_next
+  description: default ingress rule
+  direction: INGRESS
+  enableLogging: false
+  kind: compute#firewallPolicyRule
+  match:
+    layer4Configs:
+    - ipProtocol: all
+    srcIpRanges:
+    - 0.0.0.0/0
+  priority: 2147483647
+  ruleTupleCount: 2
+  targetType: INSTANCES
+selfLink: https://www.googleapis.com/compute/v1/projects/ci-karim-assimov-5235/global/firewallPolicies/ci-karim-assimov-5235-db-guard
+selfLinkWithId: https://www.googleapis.com/compute/v1/projects/ci-karim-assimov-5235/global/firewallPolicies/1468443068078663852

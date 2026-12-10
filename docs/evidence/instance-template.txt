@@ -1,0 +1,37 @@
+$ gcloud compute instance-templates list --project ci-karim-assimov-5235 --filter='name~ci-karim-assimov-5235'; gcloud compute instance-templates describe $(gcloud compute instance-templates list --project ci-karim-assimov-5235 --filter='name~ci-karim-assimov-5235-mysql' --format='value(name)' | head -1) --project ci-karim-assimov-5235 --format='yaml(properties.machineType,properties.disks,properties.networkInterfaces,properties.serviceAccounts,properties.shieldedInstanceConfig,properties.tags)'
+# 2026-12-10T22:18:00Z
+NAME                                                    MACHINE_TYPE  PREEMPTIBLE  CREATION_TIMESTAMP
+ci-karim-assimov-5235-mysql-20261210211548936500000001  e2-small                   2026-12-10T13:15:50.651-08:00
+properties:
+  disks:
+  - autoDelete: true
+    boot: true
+    deviceName: persistent-disk-0
+    diskSizeGb: '10'
+    index: 0
+    initializeParams:
+      diskSizeGb: '10'
+      diskType: pd-balanced
+      sourceImage: projects/ubuntu-os-cloud/global/images/family/ubuntu-2404-lts-amd64
+    interface: SCSI
+    kind: compute#attachedDisk
+    mode: READ_WRITE
+    type: PERSISTENT
+  machineType: e2-small
+  networkInterfaces:
+  - kind: compute#networkInterface
+    name: nic0
+    network: https://www.googleapis.com/compute/v1/projects/ci-karim-assimov-5235/global/networks/ci-karim-assimov-5235-vpc
+    subnetwork: https://www.googleapis.com/compute/v1/projects/ci-karim-assimov-5235/regions/europe-west1/subnetworks/ci-karim-assimov-5235-db
+  serviceAccounts:
+  - email: ci-karim-assimov-5235-db@ci-karim-assimov-5235.iam.gserviceaccount.com
+    scopes:
+    - https://www.googleapis.com/auth/cloud-platform
+  shieldedInstanceConfig:
+    enableIntegrityMonitoring: true
+    enableSecureBoot: true
+    enableVtpm: true
+  tags:
+    items:
+    - ci-karim-assimov-5235-db
+    - ci-karim-assimov-5235-iap-ssh

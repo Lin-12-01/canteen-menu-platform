@@ -1,0 +1,26 @@
+$ gcloud compute routers nats describe ci-karim-assimov-5235-nat --router ci-karim-assimov-5235-router --region europe-west1 --project ci-karim-assimov-5235
+# 2026-12-10T22:17:45Z
+autoNetworkTier: PREMIUM
+effectiveTcpTimeWaitTimeoutSec: 120
+enableEndpointIndependentMapping: false
+endpointTypes:
+- ENDPOINT_TYPE_VM
+icmpIdleTimeoutSec: 30
+logConfig:
+  enable: true
+  filter: ERRORS_ONLY
+name: ci-karim-assimov-5235-nat
+natIpAllocateOption: AUTO_ONLY
+sourceSubnetworkIpRangesToNat: LIST_OF_SUBNETWORKS
+subnetworks:
+- name: https://www.googleapis.com/compute/v1/projects/ci-karim-assimov-5235/regions/europe-west1/subnetworks/ci-karim-assimov-5235-db
+  sourceIpRangesToNat:
+  - ALL_IP_RANGES
+- name: https://www.googleapis.com/compute/v1/projects/ci-karim-assimov-5235/regions/europe-west1/subnetworks/ci-karim-assimov-5235-app
+  sourceIpRangesToNat:
+  - ALL_IP_RANGES
+tcpEstablishedIdleTimeoutSec: 1200
+tcpTimeWaitTimeoutSec: 120
+tcpTransitoryIdleTimeoutSec: 30
+type: PUBLIC
+udpIdleTimeoutSec: 30

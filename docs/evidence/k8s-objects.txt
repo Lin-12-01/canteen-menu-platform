@@ -1,0 +1,42 @@
+$ kubectl -n canteen get deploy,rs,svc,ingress,endpointslice,cronjob,pdb,networkpolicy,podmonitoring,backendconfig,frontendconfig
+# 2026-12-10T22:17:27Z
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/canteen-menu   2/2     2            2           36m
+
+NAME                                      DESIRED   CURRENT   READY   AGE
+replicaset.apps/canteen-menu-66df454b85   0         0         0       36m
+replicaset.apps/canteen-menu-6cc7d6574c   0         0         0       12m
+replicaset.apps/canteen-menu-7c5855b9f    2         2         2       8m14s
+
+NAME                    TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
+service/canteen-menu    ClusterIP   10.55.35.110   <none>        80/TCP     36m
+service/mysql-primary   ClusterIP   10.55.46.123   <none>        3306/TCP   39m
+
+NAME                                     CLASS    HOSTS   ADDRESS        PORTS   AGE
+ingress.networking.k8s.io/canteen-menu   <none>   *       34.160.94.88   80      36m
+
+NAME                                                ADDRESSTYPE   PORTS   ENDPOINTS                 AGE
+endpointslice.discovery.k8s.io/canteen-menu-nzx7k   IPv4          8000    10.55.66.15,10.55.64.11   36m
+endpointslice.discovery.k8s.io/mysql-primary-1      IPv4          3306    10.55.8.10                39m
+
+NAME                                SCHEDULE        TIMEZONE      SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+cronjob.batch/peak-breakfast-down   45 9 * * 1-6    Asia/Almaty   False     0        <none>          36m
+cronjob.batch/peak-breakfast-up     45 7 * * 1-6    Asia/Almaty   False     0        <none>          36m
+cronjob.batch/peak-lunch-down       30 14 * * 1-6   Asia/Almaty   False     0        <none>          36m
+cronjob.batch/peak-lunch-up         40 11 * * 1-6   Asia/Almaty   False     0        <none>          36m
+
+NAME                                      MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+poddisruptionbudget.policy/canteen-menu   1               N/A               1                     36m
+
+NAME                                                             POD-SELECTOR       AGE
+networkpolicy.networking.k8s.io/canteen-menu-ingress-8000-only   app=canteen-menu   36m
+networkpolicy.networking.k8s.io/default-deny-ingress             <none>             36m
+
+NAME                                                   AGE
+podmonitoring.monitoring.googleapis.com/canteen-menu   36m
+
+NAME                                          AGE
+backendconfig.cloud.google.com/canteen-menu   36m
+
+NAME                                            AGE
+frontendconfig.networking.gke.io/canteen-menu   36m

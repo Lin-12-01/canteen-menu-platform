@@ -1,0 +1,2 @@
+$ gcloud compute snapshots list --project ci-karim-assimov-5235 --format='table(name,sourceDisk.basename(),creationTimestamp,storageBytes)'
+# 2026-12-10T22:17:57Z

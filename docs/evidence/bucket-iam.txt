@@ -1,0 +1,45 @@
+$ gcloud storage buckets get-iam-policy gs://ci-karim-assimov-5235-files --format=json
+# 2026-12-10T22:17:53Z
+{
+  "bindings": [
+    {
+      "members": [
+        "projectEditor:ci-karim-assimov-5235",
+        "projectOwner:ci-karim-assimov-5235"
+      ],
+      "role": "roles/storage.legacyBucketOwner"
+    },
+    {
+      "members": [
+        "projectViewer:ci-karim-assimov-5235",
+        "serviceAccount:ci-karim-assimov-5235-app@ci-karim-assimov-5235.iam.gserviceaccount.com"
+      ],
+      "role": "roles/storage.legacyBucketReader"
+    },
+    {
+      "members": [
+        "projectEditor:ci-karim-assimov-5235",
+        "projectOwner:ci-karim-assimov-5235"
+      ],
+      "role": "roles/storage.legacyObjectOwner"
+    },
+    {
+      "members": [
+        "projectViewer:ci-karim-assimov-5235"
+      ],
+      "role": "roles/storage.legacyObjectReader"
+    },
+    {
+      "condition": {
+        "description": "read/write only objects under items/",
+        "expression": "resource.name.startsWith(\"projects/_/buckets/ci-karim-assimov-5235-files/objects/items/\")",
+        "title": "items-prefix-only"
+      },
+      "members": [
+        "serviceAccount:ci-karim-assimov-5235-app@ci-karim-assimov-5235.iam.gserviceaccount.com"
+      ],
+      "role": "roles/storage.objectUser"
+    }
+  ],
+  "etag": "CAM="
+}

@@ -1,0 +1,19 @@
+$ on_db replica 'sudo mysql -e "SHOW REPLICA STATUS\G"' | grep -E 'Source_Host|Running|Seconds_Behind|Retrieved_Gtid|Executed_Gtid|SSL_Allowed|Last_.*Error:'
+# 2026-12-10T22:18:05Z
+Using private SSH key [/home/lin/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+                  Source_Host: 10.55.8.10
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+                   Last_Error: 
+           Source_SSL_Allowed: Yes
+        Seconds_Behind_Source: 0
+                Last_IO_Error: 
+               Last_SQL_Error: 
+    Replica_SQL_Running_State: Replica has read all relay log; waiting for more updates
+           Retrieved_Gtid_Set: 383d73a9-f4df-11f1-9724-42010a37080a:1-23
+            Executed_Gtid_Set: 383d73a9-f4df-11f1-9724-42010a37080a:1-23

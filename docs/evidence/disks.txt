@@ -1,0 +1,9 @@
+$ gcloud compute disks list --project ci-karim-assimov-5235 --format='table(name,zone.basename(),sizeGb,type.basename(),resourcePolicies.list().basename(),status)'
+# 2026-12-10T22:17:55Z
+NAME                                                 ZONE            SIZE_GB  TYPE         RESOURCE_POLICIES                      STATUS
+ci-karim-assimov-5235-mysql-primary                  europe-west1-b  10       pd-balanced                                         READY
+ci-karim-assimov-5235-mysql-primary-data             europe-west1-b  10       pd-balanced  ci-karim-assimov-5235-mysql-snapshots  READY
+gke-ci-karim-assimov-ci-karim-assimov-d04fe8f0-f6o1  europe-west1-b  30       pd-balanced                                         READY
+ci-karim-assimov-5235-mysql-replica                  europe-west1-c  10       pd-balanced                                         READY
+ci-karim-assimov-5235-mysql-replica-data             europe-west1-c  10       pd-balanced  ci-karim-assimov-5235-mysql-snapshots  READY
+gke-ci-karim-assimov-ci-karim-assimov-888e3574-7ugt  europe-west1-c  30       pd-balanced                                         READY

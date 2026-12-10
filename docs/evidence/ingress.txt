@@ -1,0 +1,34 @@
+$ kubectl -n canteen describe ingress canteen-menu
+# 2026-12-10T22:17:29Z
+Name:             canteen-menu
+Labels:           <none>
+Namespace:        canteen
+Address:          34.160.94.88
+Ingress Class:    <none>
+Default backend:  canteen-menu:80 (10.55.66.15:8000,10.55.64.11:8000)
+Rules:
+  Host        Path  Backends
+  ----        ----  --------
+  *           *     canteen-menu:80 (10.55.66.15:8000,10.55.64.11:8000)
+Annotations:  ingress.gcp.kubernetes.io/pre-shared-cert: ci-karim-assimov-5235-cert
+              ingress.kubernetes.io/backends: {"k8s1-55f116d1-canteen-canteen-menu-80-82ad1109":"HEALTHY"}
+              ingress.kubernetes.io/forwarding-rule: k8s2-fr-25e90l5x-canteen-canteen-menu-3ko0dp41
+              ingress.kubernetes.io/https-forwarding-rule: k8s2-fs-25e90l5x-canteen-canteen-menu-3ko0dp41
+              ingress.kubernetes.io/https-target-proxy: k8s2-ts-25e90l5x-canteen-canteen-menu-3ko0dp41
+              ingress.kubernetes.io/redirect-url-map: k8s2-rm-25e90l5x-canteen-canteen-menu-3ko0dp41
+              ingress.kubernetes.io/ssl-cert: ci-karim-assimov-5235-cert
+              ingress.kubernetes.io/target-proxy: k8s2-tp-25e90l5x-canteen-canteen-menu-3ko0dp41
+              ingress.kubernetes.io/url-map: k8s2-um-25e90l5x-canteen-canteen-menu-3ko0dp41
+              kubernetes.io/ingress.class: gce
+              kubernetes.io/ingress.global-static-ip-name: ci-karim-assimov-5235-lb-ip
+              networking.gke.io/v1beta1.FrontendConfig: canteen-menu
+Events:
+  Type    Reason     Age                  From                     Message
+  ----    ------     ----                 ----                     -------
+  Normal  Sync       35m                  loadbalancer-controller  UrlMap "k8s2-um-25e90l5x-canteen-canteen-menu-3ko0dp41" created
+  Normal  Sync       35m                  loadbalancer-controller  TargetProxy "k8s2-tp-25e90l5x-canteen-canteen-menu-3ko0dp41" created
+  Normal  Sync       35m                  loadbalancer-controller  ForwardingRule "k8s2-fr-25e90l5x-canteen-canteen-menu-3ko0dp41" created
+  Normal  Sync       35m                  loadbalancer-controller  TargetProxy "k8s2-ts-25e90l5x-canteen-canteen-menu-3ko0dp41" created
+  Normal  Sync       34m                  loadbalancer-controller  ForwardingRule "k8s2-fs-25e90l5x-canteen-canteen-menu-3ko0dp41" created
+  Normal  IPChanged  34m                  loadbalancer-controller  IP is now 34.160.94.88
+  Normal  Sync       5m16s (x8 over 36m)  loadbalancer-controller  Scheduled for sync

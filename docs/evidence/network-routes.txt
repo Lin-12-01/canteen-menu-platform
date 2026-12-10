@@ -1,0 +1,52 @@
+$ gcloud compute routes list --project ci-karim-assimov-5235 --filter='network~ci-karim-assimov-5235' --format='table(name,destRange,nextHopGateway.basename(),priority)'
+# 2026-12-10T22:17:41Z
+NAME                              DEST_RANGE     NEXT_HOP_GATEWAY          PRIORITY
+default-route-6848027b6dbc56f8    0.0.0.0/0      default-internet-gateway  1000
+default-route-c72db89ddf3d3aa7    0.0.0.0/0      default-internet-gateway  1000
+default-route-r-028a9eadd461bfd3  10.178.0.0/20                            0
+default-route-r-04544a4956b3d1ec  10.55.0.0/24                             0
+default-route-r-0c5ad7ac1467d5f0  10.55.8.0/24                             0
+default-route-r-1bb9fe8a1ad744c7  10.208.0.0/20                            0
+default-route-r-2110ac2e1d50f407  10.138.0.0/20                            0
+default-route-r-264fe44063eaa507  10.156.0.0/20                            0
+default-route-r-320d3dca87db30e1  10.128.0.0/20                            0
+default-route-r-35dd6602a507f9e9  10.226.0.0/20                            0
+default-route-r-3a874f32752353cf  10.154.0.0/20                            0
+default-route-r-451f699c59e14334  10.158.0.0/20                            0
+default-route-r-47bb8be783cdd0e6  10.55.32.0/20                            0
+default-route-r-49c548a4b648a8b5  10.140.0.0/20                            0
+default-route-r-4be1bd6c0994ba7f  10.182.0.0/20                            0
+default-route-r-598edfc6a023f523  10.146.0.0/20                            0
+default-route-r-5b9277c74e11823d  10.218.0.0/20                            0
+default-route-r-623e8dc752438914  10.164.0.0/20                            0
+default-route-r-63a6ebbba9cc3b45  10.160.0.0/20                            0
+default-route-r-6454d520844cad7e  10.232.0.0/20                            0
+default-route-r-6aea81f50da18d1b  10.210.0.0/20                            0
+default-route-r-6dbb836be5653376  10.166.0.0/20                            0
+default-route-r-701a1d41ee66b32b  10.206.0.0/20                            0
+default-route-r-7021db2bd75ac3da  10.162.0.0/20                            0
+default-route-r-762b1760c86c15aa  10.172.0.0/20                            0
+default-route-r-76fcf31865d27631  10.55.64.0/18                            0
+default-route-r-7f5b63c410f41a24  10.152.0.0/20                            0
+default-route-r-82676b46e638c267  10.198.0.0/20                            0
+default-route-r-8caa186f5d74c08e  10.148.0.0/20                            0
+default-route-r-9105caa97ade6b19  10.188.0.0/20                            0
+default-route-r-92acd239fc7eb9c7  10.214.0.0/20                            0
+default-route-r-93a045780d22dd4f  10.212.0.0/20                            0
+default-route-r-94ddf2cea7f00fe2  10.184.0.0/20                            0
+default-route-r-96746a22443fe099  10.224.0.0/20                            0
+default-route-r-988cf2f06bcb21d3  10.170.0.0/20                            0
+default-route-r-a40bfd6716fcc84f  10.200.0.0/20                            0
+default-route-r-a57bb564f8543a79  10.142.0.0/20                            0
+default-route-r-ab116346d916d56e  10.204.0.0/20                            0
+default-route-r-b1ee844c19a068ea  10.192.0.0/20                            0
+default-route-r-b8279434529e38cf  10.202.0.0/20                            0
+default-route-r-c47a6a7751e2e9e2  10.132.0.0/20                            0
+default-route-r-d7c97645e116ad72  10.174.0.0/20                            0
+default-route-r-da50a1d81d5d6d3e  10.190.0.0/20                            0
+default-route-r-dd4a12ec6d894c1d  10.194.0.0/20                            0
+default-route-r-e4a973bbfbf210e3  10.180.0.0/20                            0
+default-route-r-e9da4d2f055d15bb  10.55.16.0/20                            0
+default-route-r-f558ff0ba27c8694  10.150.0.0/20                            0
+default-route-r-f66410dc0426fa9e  10.168.0.0/20                            0
+default-route-r-ffdbacb8d352ef11  10.186.0.0/20                            0

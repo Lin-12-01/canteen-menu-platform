@@ -1,0 +1,18 @@
+$ curl -skv $(lb_url)/info 2>&1 | grep -E 'SSL connection|subject:|issuer:|expire|HTTP/|owner|version'; curl -s -o /dev/null -w 'http -> %{http_code} %{redirect_url}\n' http://$(gcloud compute addresses describe ci-karim-assimov-5235-lb-ip --global --project ci-karim-assimov-5235 --format='value(address)')/
+# 2026-12-10T22:17:35Z
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+*  subject: O=ci-karim-assimov-5235 (CSS4005); CN=34.160.94.88.nip.io
+*  expire date: Mar 10 21:15:17 2027 GMT
+*  issuer: O=ci-karim-assimov-5235 (CSS4005); CN=34.160.94.88.nip.io
+* using HTTP/2
+* [HTTP/2] [1] OPENED stream for https://34.160.94.88/info
+* [HTTP/2] [1] [:method: GET]
+* [HTTP/2] [1] [:scheme: https]
+* [HTTP/2] [1] [:authority: 34.160.94.88]
+* [HTTP/2] [1] [:path: /info]
+* [HTTP/2] [1] [user-agent: curl/8.5.0]
+* [HTTP/2] [1] [accept: */*]
+> GET /info HTTP/2
+< HTTP/2 200 
+{"app":"canteen-menu","owner":"Karim Asimov (S23067545)","version":"4803c318ebdb72db6c6458b14081353bd24ab96c","git_sha":"4803c318ebdb72db6c6458b14081353bd24ab96c","hostname":"canteen-menu-7c5855b9f-hk9b2","db_engine":"mysql","storage_backend":"gcs","analytics":false}
+http -> 301 https://34.160.94.88:443/

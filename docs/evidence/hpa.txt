@@ -1,0 +1,29 @@
+$ kubectl -n canteen get hpa; kubectl -n canteen describe hpa canteen-menu | tail -25
+# 2026-12-10T22:17:24Z
+NAME           REFERENCE                 TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+canteen-menu   Deployment/canteen-menu   cpu: 8%/70%   2         8         2          36m
+  resource cpu on pods  (as a percentage of request):  8% (8m) / 70%
+Min replicas:                                          2
+Max replicas:                                          8
+Behavior:
+  Scale Up:
+    Stabilization Window: 0 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 4  Period: 30 seconds
+  Scale Down:
+    Stabilization Window: 300 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 1  Period: 60 seconds
+Deployment pods:    2 current / 2 desired
+Conditions:
+  Type            Status  Reason            Message
+  ----            ------  ------            -------
+  AbleToScale     True    ReadyForNewScale  recommended size matches current size
+  ScalingActive   True    ValidMetricFound  the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  True    TooFewReplicas    the desired replica count is less than the minimum replica count
+Events:
+  Type     Reason                   Age                From                       Message
+  ----     ------                   ----               ----                       -------
+  Warning  FailedGetResourceMetric  11m (x6 over 36m)  horizontal-pod-autoscaler  No recommendation

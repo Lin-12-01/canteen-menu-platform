@@ -1,0 +1,9 @@
+$ gcloud alpha monitoring policies list --project ci-karim-assimov-5235 --format='table(displayName,enabled,conditions[0].displayName)' 2>/dev/null || gcloud monitoring policies list --project ci-karim-assimov-5235 --format='table(displayName,enabled)'
+# 2026-12-10T22:18:26Z
+DISPLAY_NAME                                              ENABLED  CONDITIONS_DISPLAY_NAME
+ci-karim-assimov-5235 5xx > 10/min                        True     app 5xx responses per minute > 10
+ci-karim-assimov-5235 MySQL replica lag > 60s             True     replica.time_behind_source > 60s for 5 min
+ci-karim-assimov-5235 CPU > 60%                           True     GKE node CPU (allocatable) > 60% for 5 min
+ci-karim-assimov-5235 MySQL disk > 80%                    True     agent disk percent_used > 80 for 5 min
+ci-karim-assimov-5235 p95 latency > 0.5s                  True     p95 request latency > 0.5s for 5 min
+ci-karim-assimov-5235 app cannot reach MySQL (db_up = 0)  True     min(db_up) < 1 for 2 min

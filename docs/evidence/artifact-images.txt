@@ -1,0 +1,17 @@
+$ gcloud artifacts docker images list europe-west1-docker.pkg.dev/ci-karim-assimov-5235/ci-karim-assimov-5235 --include-tags --project ci-karim-assimov-5235 --format='table(package.basename(),tags,createTime)'
+# 2026-12-10T22:18:13Z
+Listing items under project ci-karim-assimov-5235, location europe-west1, repository ci-karim-assimov-5235.
+
+IMAGE         TAGS                                      CREATE_TIME
+canteen-menu                                            2026-12-11T01:59:54
+canteen-menu                                            2026-12-11T03:08:31
+canteen-menu                                            2026-12-11T02:37:27
+canteen-menu                                            2026-12-11T01:59:53
+canteen-menu                                            2026-12-11T03:03:42
+canteen-menu  b062f192129cd8cf250bbfe0d6eb9df04b579f66  2026-12-11T02:37:28
+canteen-menu  87296832a235e8e8f4bef8ebe83b27e63e51779a  2026-12-11T03:03:42
+canteen-menu  700f88fd0438ee2c2406d96b109c38da28dc85ba  2026-12-11T01:59:54
+canteen-menu                                            2026-12-11T03:03:42
+canteen-menu  4803c318ebdb72db6c6458b14081353bd24ab96c  2026-12-11T03:08:32
+canteen-menu                                            2026-12-11T02:37:27
+canteen-menu                                            2026-12-11T03:08:31

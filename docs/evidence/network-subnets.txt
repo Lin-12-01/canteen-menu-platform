@@ -1,0 +1,6 @@
+$ gcloud compute networks subnets list --project ci-karim-assimov-5235 --filter='name~ci-karim-assimov-5235' --format='table(name,region.basename(),ipCidrRange,secondaryIpRanges.list():label=SECONDARY,privateIpGoogleAccess)'
+# 2026-12-10T22:17:39Z
+NAME                          REGION        RANGE          SECONDARY                                                                                                                                                    PRIVATE_IP_GOOGLE_ACCESS
+ci-karim-assimov-5235-app     europe-west1  10.55.16.0/20  {'rangeName': 'ci-karim-assimov-5235-pods', 'ipCidrRange': '10.55.64.0/18'},{'rangeName': 'ci-karim-assimov-5235-services', 'ipCidrRange': '10.55.32.0/20'}  True
+ci-karim-assimov-5235-db      europe-west1  10.55.8.0/24                                                                                                                                                                True
+ci-karim-assimov-5235-public  europe-west1  10.55.0.0/24                                                                                                                                                                True

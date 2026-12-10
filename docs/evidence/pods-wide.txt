@@ -1,0 +1,5 @@
+$ kubectl -n canteen get pods -o wide
+# 2026-12-10T22:17:23Z
+NAME                           READY   STATUS    RESTARTS   AGE     IP            NODE                                                  NOMINATED NODE   READINESS GATES
+canteen-menu-7c5855b9f-5z98f   1/1     Running   0          7m49s   10.55.64.11   gke-ci-karim-assimov-ci-karim-assimov-888e3574-7ugt   <none>           1/1
+canteen-menu-7c5855b9f-hk9b2   1/1     Running   0          8m10s   10.55.66.15   gke-ci-karim-assimov-ci-karim-assimov-d04fe8f0-f6o1   <none>           1/1

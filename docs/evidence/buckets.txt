@@ -1,0 +1,51 @@
+$ for b in ci-karim-assimov-5235-files ci-karim-assimov-5235-backups ci-karim-assimov-5235-tfstate; do gcloud storage buckets describe gs://$b --format='yaml(name,location,versioning_enabled,public_access_prevention,uniform_bucket_level_access,default_kms_key,lifecycle_config)'; done
+# 2026-12-10T22:17:46Z
+lifecycle_config:
+  rule:
+  - action:
+      storageClass: NEARLINE
+      type: SetStorageClass
+    condition:
+      age: 30
+      matchesStorageClass:
+      - STANDARD
+  - action:
+      type: Delete
+    condition:
+      daysSinceNoncurrentTime: 30
+  - action:
+      type: AbortIncompleteMultipartUpload
+    condition:
+      age: 1
+location: EUROPE-WEST1
+name: ci-karim-assimov-5235-files
+public_access_prevention: enforced
+uniform_bucket_level_access: true
+versioning_enabled: true
+lifecycle_config:
+  rule:
+  - action:
+      type: Delete
+    condition:
+      age: 30
+  - action:
+      type: Delete
+    condition:
+      daysSinceNoncurrentTime: 1
+location: EUROPE-WEST1
+name: ci-karim-assimov-5235-backups
+public_access_prevention: enforced
+uniform_bucket_level_access: true
+versioning_enabled: true
+lifecycle_config:
+  rule:
+  - action:
+      type: Delete
+    condition:
+      isLive: false
+      numNewerVersions: 20
+location: EUROPE-WEST1
+name: ci-karim-assimov-5235-tfstate
+public_access_prevention: enforced
+uniform_bucket_level_access: true
+versioning_enabled: true

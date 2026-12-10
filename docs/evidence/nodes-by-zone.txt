@@ -1,0 +1,5 @@
+$ kubectl get nodes -L topology.kubernetes.io/zone -o wide
+# 2026-12-10T22:17:22Z
+NAME                                                  STATUS   ROLES    AGE   VERSION               INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                             KERNEL-VERSION      CONTAINER-RUNTIME    ZONE
+gke-ci-karim-assimov-ci-karim-assimov-888e3574-7ugt   Ready    <none>   21m   v1.36.4-gke.2377003   10.55.16.8    <none>        Container-Optimized OS from Google   6.12.110+ (amd64)   containerd://2.2.7   europe-west1-c
+gke-ci-karim-assimov-ci-karim-assimov-d04fe8f0-f6o1   Ready    <none>   26m   v1.36.4-gke.2377003   10.55.16.7    <none>        Container-Optimized OS from Google   6.12.110+ (amd64)   containerd://2.2.7   europe-west1-b

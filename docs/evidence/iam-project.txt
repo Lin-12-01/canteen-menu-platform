@@ -1,0 +1,11 @@
+$ gcloud projects get-iam-policy ci-karim-assimov-5235 --flatten='bindings[].members' --filter='bindings.members~ci-karim-assimov-5235' --format='table(bindings.role,bindings.members)'
+# 2026-12-10T22:17:59Z
+ROLE                                       MEMBERS
+roles/autoscaling.metricsWriter            serviceAccount:ci-karim-assimov-5235-nodes@ci-karim-assimov-5235.iam.gserviceaccount.com
+roles/container.developer                  serviceAccount:ci-karim-assimov-5235-ci@ci-karim-assimov-5235.iam.gserviceaccount.com
+roles/logging.logWriter                    serviceAccount:ci-karim-assimov-5235-db@ci-karim-assimov-5235.iam.gserviceaccount.com
+roles/logging.logWriter                    serviceAccount:ci-karim-assimov-5235-nodes@ci-karim-assimov-5235.iam.gserviceaccount.com
+roles/monitoring.metricWriter              serviceAccount:ci-karim-assimov-5235-db@ci-karim-assimov-5235.iam.gserviceaccount.com
+roles/monitoring.metricWriter              serviceAccount:ci-karim-assimov-5235-nodes@ci-karim-assimov-5235.iam.gserviceaccount.com
+roles/monitoring.viewer                    serviceAccount:ci-karim-assimov-5235-nodes@ci-karim-assimov-5235.iam.gserviceaccount.com
+roles/stackdriver.resourceMetadata.writer  serviceAccount:ci-karim-assimov-5235-nodes@ci-karim-assimov-5235.iam.gserviceaccount.com

@@ -1,0 +1,6 @@
+$ gcloud compute backend-services list --project ci-karim-assimov-5235; gcloud compute health-checks list --project ci-karim-assimov-5235 --format='table(name,httpHealthCheck.requestPath,httpHealthCheck.port,checkIntervalSec)'
+# 2026-12-10T22:17:32Z
+NAME                                            BACKENDS                                                                                                                                                                 PROTOCOL
+k8s1-55f116d1-canteen-canteen-menu-80-82ad1109  europe-west1-b/networkEndpointGroups/k8s1-55f116d1-canteen-canteen-menu-80-82ad1109,europe-west1-c/networkEndpointGroups/k8s1-55f116d1-canteen-canteen-menu-80-82ad1109  HTTP
+NAME                                            REQUEST_PATH  PORT  CHECK_INTERVAL_SEC
+k8s1-55f116d1-canteen-canteen-menu-80-82ad1109  /readyz       8000  5

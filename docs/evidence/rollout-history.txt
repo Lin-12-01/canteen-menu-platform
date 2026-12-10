@@ -1,0 +1,8 @@
+$ kubectl -n canteen rollout history deploy/canteen-menu
+# 2026-12-10T22:17:26Z
+deployment.apps/canteen-menu 
+REVISION  CHANGE-CAUSE
+1         deploy b062f192129cd8cf250bbfe0d6eb9df04b579f66
+2         deploy 87296832a235e8e8f4bef8ebe83b27e63e51779a
+3         deploy 4803c318ebdb72db6c6458b14081353bd24ab96c
+

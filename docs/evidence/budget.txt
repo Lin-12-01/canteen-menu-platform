@@ -1,0 +1,29 @@
+$ gcloud billing budgets list --billing-account=$(gcloud billing projects describe ci-karim-assimov-5235 --format='value(billingAccountName.basename())') --format=yaml
+# 2026-12-10T22:18:22Z
+---
+amount:
+  specifiedAmount:
+    currencyCode: USD
+    units: '15'
+budgetFilter:
+  calendarPeriod: MONTH
+  creditTypesTreatment: EXCLUDE_ALL_CREDITS
+  projects:
+  - projects/344987050772
+displayName: ci-karim-assimov-5235-monthly-cap
+etag: '1796935936651595'
+name: billingAccounts/019BDB-611EF6-4DB4DF/budgets/8d196e49-e0c9-4410-ac36-2f4c2dea1aa1
+notificationsRule:
+  monitoringNotificationChannels:
+  - projects/ci-karim-assimov-5235/notificationChannels/6891366754554655122
+thresholdRules:
+- spendBasis: CURRENT_SPEND
+  thresholdPercent: 0.5
+- spendBasis: CURRENT_SPEND
+  thresholdPercent: 0.8
+- spendBasis: CURRENT_SPEND
+  thresholdPercent: 0.9
+- spendBasis: CURRENT_SPEND
+  thresholdPercent: 1.0
+- spendBasis: FORECASTED_SPEND
+  thresholdPercent: 1.0

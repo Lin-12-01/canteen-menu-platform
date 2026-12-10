@@ -1,0 +1,26 @@
+$ gcloud compute resource-policies describe ci-karim-assimov-5235-mysql-snapshots --region europe-west1 --project ci-karim-assimov-5235
+# 2026-12-10T22:17:56Z
+creationTimestamp: '2026-12-10T13:15:48.742-08:00'
+id: '8159212837696612459'
+kind: compute#resourcePolicy
+name: ci-karim-assimov-5235-mysql-snapshots
+region: https://www.googleapis.com/compute/v1/projects/ci-karim-assimov-5235/regions/europe-west1
+selfLink: https://www.googleapis.com/compute/v1/projects/ci-karim-assimov-5235/regions/europe-west1/resourcePolicies/ci-karim-assimov-5235-mysql-snapshots
+snapshotSchedulePolicy:
+  retentionPolicy:
+    maxRetentionDays: 30
+    onSourceDiskDelete: APPLY_RETENTION_POLICY
+  schedule:
+    hourlySchedule:
+      duration: PT14400S
+      hoursInCycle: 4
+      startTime: 00:00
+  snapshotProperties:
+    labels:
+      env: prod
+      project: ci-karim-assimov-5235
+      role: mysql-snapshot
+      theme: canteen-menu
+    storageLocations:
+    - europe-west1
+status: READY
