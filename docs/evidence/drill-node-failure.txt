@@ -1,0 +1,27 @@
+[2026-12-10T22:39:28Z] BEFORE
+NAME                                                  STATUS   ROLES    AGE   VERSION               ZONE
+gke-ci-karim-assimov-ci-karim-assimov-888e3574-7ugt   Ready    <none>   43m   v1.36.4-gke.2377003   europe-west1-c
+gke-ci-karim-assimov-ci-karim-assimov-d04fe8f0-f6o1   Ready    <none>   48m   v1.36.4-gke.2377003   europe-west1-b
+NAME                           READY   STATUS    RESTARTS   AGE   IP            NODE                                                  NOMINATED NODE   READINESS GATES
+canteen-menu-7c5855b9f-5z98f   1/1     Running   0          29m   10.55.64.11   gke-ci-karim-assimov-ci-karim-assimov-888e3574-7ugt   <none>           1/1
+canteen-menu-7c5855b9f-hk9b2   1/1     Running   0          30m   10.55.66.15   gke-ci-karim-assimov-ci-karim-assimov-d04fe8f0-f6o1   <none>           1/1
+[2026-12-10T22:39:40Z] cordon + drain gke-ci-karim-assimov-ci-karim-assimov-888e3574-7ugt
+node/gke-ci-karim-assimov-ci-karim-assimov-888e3574-7ugt cordoned
+node/gke-ci-karim-assimov-ci-karim-assimov-888e3574-7ugt already cordoned
+Warning: ignoring DaemonSet-managed Pods: gmp-system/collector-7zdbh, kube-system/anetd-n22hb, kube-system/filestore-node-lgqfw, kube-system/fluentbit-gke-bvwnh, kube-system/gke-metadata-server-rgbxs, kube-system/gke-metrics-agent-gvmfq, kube-system/netd-zlkfg, kube-system/node-local-dns-77xfl, kube-system/pdcsi-node-9c4vg
+evicting pod kube-system/kube-dns-b879f8476-6nxt6
+evicting pod gmp-system/gmp-operator-69d9697b4d-b5cfk
+evicting pod canteen/canteen-menu-7c5855b9f-5z98f
+evicting pod kube-system/konnectivity-agent-6f9789455d-dczhn
+pod/gmp-operator-69d9697b4d-b5cfk evicted
+pod/kube-dns-b879f8476-6nxt6 evicted
+pod/canteen-menu-7c5855b9f-5z98f evicted
+pod/konnectivity-agent-6f9789455d-dczhn evicted
+node/gke-ci-karim-assimov-ci-karim-assimov-888e3574-7ugt drained
+[2026-12-10T22:40:45Z] AFTER (pods rescheduled)
+NAME                           READY   STATUS    RESTARTS   AGE   IP            NODE                                                  NOMINATED NODE   READINESS GATES
+canteen-menu-7c5855b9f-hk9b2   1/1     Running   0          31m   10.55.66.15   gke-ci-karim-assimov-ci-karim-assimov-d04fe8f0-f6o1   <none>           1/1
+canteen-menu-7c5855b9f-qtl56   0/1     Pending   0          61s   <none>        <none>                                                <none>           0/1
+probe: 166 requests, 0 failed (0.00%), longest outage 0.0s
+[2026-12-10T22:42:01Z] uncordon gke-ci-karim-assimov-ci-karim-assimov-888e3574-7ugt
+node/gke-ci-karim-assimov-ci-karim-assimov-888e3574-7ugt uncordoned

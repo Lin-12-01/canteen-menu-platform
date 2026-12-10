@@ -1,0 +1,27 @@
+[2026-12-10T22:38:03Z] trigger a fresh backup on the primary (same job the 4-hourly timer runs)
+Using private SSH key [/home/lin/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+Dec 10 22:38:09 ci-karim-assimov-5235-mysql-primary mysql-backup.sh[13397]: backup ok: gs://ci-karim-assimov-5235-backups/mysql/ci-karim-assimov-5235-mysql-primary/canteen-20261210T223808Z.sql.gz (1194 bytes)
+Dec 10 22:38:09 ci-karim-assimov-5235-mysql-primary systemd[1]: mysql-backup.service: Deactivated successfully.
+Dec 10 22:38:09 ci-karim-assimov-5235-mysql-primary systemd[1]: Finished mysql-backup.service - Logical MySQL backup to GCS (RPO 4h).
+[2026-12-10T22:38:11Z] latest backup: gs://ci-karim-assimov-5235-backups/mysql/ci-karim-assimov-5235-mysql-primary/canteen-20261210T223808Z.sql.gz
+      1194  2026-12-10T22:38:09Z  gs://ci-karim-assimov-5235-backups/mysql/ci-karim-assimov-5235-mysql-primary/canteen-20261210T223808Z.sql.gz
+TOTAL: 1 objects, 1194 bytes (1.17kiB)
+Using private SSH key [/home/lin/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+live: 9
+restored: 9
+Table	Checksum
+canteen.items	620106161
+canteen_restore.items	620106161
+[2026-12-10T22:38:19Z] restore duration: 6 s (RTO target 3600 s)
+[2026-12-10T22:38:19Z] snapshots of the data disks (every 4 h, kept 30 days):
+WARNING: The following filter keys were not present in any resource : labels.role

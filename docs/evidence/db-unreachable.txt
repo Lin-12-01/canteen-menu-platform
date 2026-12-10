@@ -1,0 +1,24 @@
+[2026-12-10T22:27:22Z] 1) DB VMs have no external IP (no accessConfigs):
+NAME                                 ZONE            NETWORK_IP  EXTERNAL_IP
+ci-karim-assimov-5235-mysql-primary  europe-west1-b  10.55.8.10
+ci-karim-assimov-5235-mysql-replica  europe-west1-c  10.55.8.11
+[2026-12-10T22:27:24Z] 2) from the INTERNET (this laptop) to the LB IP on 3306 -> must time out
+3306 on 34.160.94.88: closed/timeout (GOOD)
+[2026-12-10T22:27:33Z] 3) from the PUBLIC tier: temporary VM in ci-karim-assimov-5235-public (tag iap-ssh, no external IP)
+Created [https://www.googleapis.com/compute/v1/projects/ci-karim-assimov-5235/zones/europe-west1-b/instances/ci-karim-assimov-5235-public-probe].
+NAME                                ZONE            MACHINE_TYPE  PREEMPTIBLE  INTERNAL_IP  EXTERNAL_IP  STATUS
+ci-karim-assimov-5235-public-probe  europe-west1-b  e2-micro                   10.55.0.2                 RUNNING
+Using private SSH key [/home/lin/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+Warning: Permanently added 'compute.7473390436941732280' (ED25519) to the list of known hosts.
+public -> db:3306 BLOCKED (GOOD)
+Deleted [https://www.googleapis.com/compute/v1/projects/ci-karim-assimov-5235/zones/europe-west1-b/instances/ci-karim-assimov-5235-public-probe].
+[2026-12-10T22:29:24Z] 4) from the APP tier (a pod) -> must be open
+pod -> db:3306 OPEN (expected)
+[2026-12-10T22:29:26Z] 5) firewall policy deny log entries (last 10):
+TIMESTAMP                       SRC_IP     DEST_IP     DEST_PORT  DISPOSITION
+2026-12-10T22:28:29.868510022Z  10.55.0.2  10.55.8.10  3306       DENIED

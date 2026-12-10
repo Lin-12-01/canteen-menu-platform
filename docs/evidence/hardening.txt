@@ -1,0 +1,146 @@
+[2026-12-10T22:36:01Z] == primary: services, users, open ports, patching
+Using private SSH key [/home/lin/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+● mysql.service - MySQL Community Server
+     Loaded: loaded (/usr/lib/systemd/system/mysql.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2026-12-10 21:21:32 UTC; 1h 14min ago
+   Main PID: 10461 (mysqld)
+     Status: "Server is operational"
+USER         PID CMD
+mysql      10461 /usr/sbin/mysqld
+Netid State  Recv-Q Send-Q   Local Address:Port  Peer Address:PortProcess                                                
+udp   UNCONN 0      0            127.0.0.1:323        0.0.0.0:*    users:(("chronyd",pid=7751,fd=5))                     
+udp   UNCONN 0      0           127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=7779,fd=16))            
+udp   UNCONN 0      0        127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=7779,fd=14))            
+udp   UNCONN 0      0      10.55.8.10%ens4:68         0.0.0.0:*    users:(("systemd-network",pid=7793,fd=22))            
+udp   UNCONN 0      0                [::1]:323           [::]:*    users:(("chronyd",pid=7751,fd=6))                     
+tcp   LISTEN 0      128            0.0.0.0:20202      0.0.0.0:*    users:(("fluent-bit",pid=10645,fd=260))               
+tcp   LISTEN 0      4096        127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=7779,fd=17))            
+tcp   LISTEN 0      4096     127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=7779,fd=15))            
+tcp   LISTEN 0      200         10.55.8.10:3306       0.0.0.0:*    users:(("mysqld",pid=10461,fd=18))                    
+tcp   LISTEN 0      4096           0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=7978,fd=3),("systemd",pid=1,fd=94))
+tcp   LISTEN 0      4096                 *:20201            *:*    users:(("otelopscol",pid=10641,fd=3))                 
+tcp   LISTEN 0      4096              [::]:22            [::]:*    users:(("sshd",pid=7978,fd=4),("systemd",pid=1,fd=98))
+NEXT                            LEFT LAST PASSED UNIT               ACTIVATES
+Fri 2026-12-11 00:15:26 UTC 1h 39min -         - mysql-backup.timer mysql-backup.service
+
+1 timers listed.
+Pass --all to see loaded but inactive timers, too.
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+total 16
+-r-------- 1 root root 24 Dec 10 21:21 admin.pw
+-r-------- 1 root root 24 Dec 10 21:21 app-ro.pw
+-r-------- 1 root root 24 Dec 10 21:21 app-rw.pw
+-r-------- 1 root root 24 Dec 10 21:21 repl.pw
+permitrootlogin without-password
+passwordauthentication no
+7.0.0-1021-gcp
+[2026-12-10T22:36:10Z] == replica: services, users, open ports, patching
+Using private SSH key [/home/lin/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+● mysql.service - MySQL Community Server
+     Loaded: loaded (/usr/lib/systemd/system/mysql.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2026-12-10 21:22:04 UTC; 1h 14min ago
+   Main PID: 10484 (mysqld)
+     Status: "Server is operational"
+USER         PID CMD
+mysql      10484 /usr/sbin/mysqld
+Netid State  Recv-Q Send-Q   Local Address:Port  Peer Address:PortProcess                                                 
+udp   UNCONN 0      0           127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=7786,fd=16))             
+udp   UNCONN 0      0        127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=7786,fd=14))             
+udp   UNCONN 0      0      10.55.8.11%ens4:68         0.0.0.0:*    users:(("systemd-network",pid=7811,fd=22))             
+udp   UNCONN 0      0            127.0.0.1:323        0.0.0.0:*    users:(("chronyd",pid=7767,fd=5))                      
+udp   UNCONN 0      0                [::1]:323           [::]:*    users:(("chronyd",pid=7767,fd=6))                      
+tcp   LISTEN 0      200         10.55.8.11:3306       0.0.0.0:*    users:(("mysqld",pid=10484,fd=18))                     
+tcp   LISTEN 0      4096           0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=7997,fd=3),("systemd",pid=1,fd=182))
+tcp   LISTEN 0      128            0.0.0.0:20202      0.0.0.0:*    users:(("fluent-bit",pid=10678,fd=260))                
+tcp   LISTEN 0      4096        127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=7786,fd=17))             
+tcp   LISTEN 0      4096     127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=7786,fd=15))             
+tcp   LISTEN 0      4096              [::]:22            [::]:*    users:(("sshd",pid=7997,fd=4),("systemd",pid=1,fd=183))
+tcp   LISTEN 0      4096                 *:20201            *:*    users:(("otelopscol",pid=10673,fd=3))                  
+NEXT                            LEFT LAST PASSED UNIT               ACTIVATES
+Fri 2026-12-11 00:15:39 UTC 1h 39min -         - mysql-backup.timer mysql-backup.service
+
+1 timers listed.
+Pass --all to see loaded but inactive timers, too.
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+total 16
+-r-------- 1 root root 24 Dec 10 21:21 admin.pw
+-r-------- 1 root root 24 Dec 10 21:21 app-ro.pw
+-r-------- 1 root root 24 Dec 10 21:21 app-rw.pw
+-r-------- 1 root root 24 Dec 10 21:21 repl.pw
+permitrootlogin without-password
+passwordauthentication no
+7.0.0-1021-gcp
+[2026-12-10T22:36:15Z] == GKE nodes: OS image, no external IPs
+NAME                                                  STATUS   ROLES    AGE   VERSION               INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                             KERNEL-VERSION      CONTAINER-RUNTIME
+gke-ci-karim-assimov-ci-karim-assimov-888e3574-7ugt   Ready    <none>   40m   v1.36.4-gke.2377003   10.55.16.8    <none>        Container-Optimized OS from Google   6.12.110+ (amd64)   containerd://2.2.7
+gke-ci-karim-assimov-ci-karim-assimov-d04fe8f0-f6o1   Ready    <none>   45m   v1.36.4-gke.2377003   10.55.16.7    <none>        Container-Optimized OS from Google   6.12.110+ (amd64)   containerd://2.2.7
+[2026-12-10T22:36:17Z] == gke-ci-karim-assimov-ci-karim-assimov-888e3574-7ugt: systemctl status kubelet/containerd + open ports (kubectl debug, host namespace)
+● kubelet.service - Kubernetes kubelet
+     Active: active (running) since Thu 2026-12-10 21:55:36 UTC; 40min ago
+● containerd.service - containerd container runtime
+     Active: active (running) since Thu 2026-12-10 21:55:28 UTC; 40min ago
+--- listening sockets (host network)
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
+tcp        0      0 0.0.0.0:2020            0.0.0.0:*               LISTEN      5101/fluent-bit
+tcp        0      0 127.0.0.1:9879          0.0.0.0:*               LISTEN      4441/cilium-agent
+tcp        0      0 127.0.0.1:9890          0.0.0.0:*               LISTEN      4441/cilium-agent
+tcp        0      0 127.0.0.1:10231         0.0.0.0:*               LISTEN      4213/netd
+tcp        0      0 127.0.0.1:34167         0.0.0.0:*               LISTEN      4441/cilium-agent
+tcp        0      0 127.0.0.1:1338          0.0.0.0:*               LISTEN      1947/containerd
+tcp        0      0 127.0.0.54:53           0.0.0.0:*               LISTEN      344/systemd-resolve
+tcp        0      0 127.0.0.1:8202          0.0.0.0:*               LISTEN      4228/otelsvc
+tcp        0      0 127.0.0.1:8201          0.0.0.0:*               LISTEN      4083/otelsvc
+tcp        0      0 127.0.0.1:8200          0.0.0.0:*               LISTEN      4083/otelsvc
+tcp        0      0 127.0.0.53:53           0.0.0.0:*               LISTEN      344/systemd-resolve
+tcp        0      0 0.0.0.0:111             0.0.0.0:*               LISTEN      5374/rpcbind
+tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN      580/sshd -D -e [lis
+tcp        0      0 127.0.0.1:20257         0.0.0.0:*               LISTEN      3144/node-problem-d
+tcp        0      0 127.0.0.1:20256         0.0.0.0:*               LISTEN      3144/node-problem-d
+tcp        0      0 169.254.169.252:988     0.0.0.0:*               LISTEN      4569/gke-metadata-s
+tcp        0      0 127.0.0.1:10248         0.0.0.0:*               LISTEN      2966/kubelet
+tcp        0      0 0.0.0.0:59611           0.0.0.0:*               LISTEN      5392/rpc.statd
+tcp        0      0 127.0.0.1:43511         0.0.0.0:*               LISTEN      1947/containerd
+tcp        0      0 :::9990                 :::*                    LISTEN      4441/cilium-agent
+tcp        0      0 :::2022                 :::*                    LISTEN      4942/metadata-serve
+tcp        0      0 :::9930                 :::*                    LISTEN      5305/gce-pd-csi-dri
+tcp        0      0 :::9965                 :::*                    LISTEN      4441/cilium-agent
+tcp        0      0 :::989                  :::*                    LISTEN      4569/gke-metadata-s
+tcp        0      0 :::990                  :::*                    LISTEN      5058/gcp-filestore-
+tcp        0      0 :::987                  :::*                    LISTEN      4569/gke-metadata-s
+tcp        0      0 :::111                  :::*                    LISTEN      5374/rpcbind
+tcp        0      0 :::22                   :::*                    LISTEN      580/sshd -D -e [lis
+tcp        0      0 :::8203                 :::*                    LISTEN      4228/otelsvc
+tcp        0      0 :::48959                :::*                    LISTEN      5392/rpc.statd
+tcp        0      0 :::10256                :::*                    LISTEN      4441/cilium-agent
+tcp        0      0 :::10250                :::*                    LISTEN      2966/kubelet
+udp        0      0 127.0.0.1:34167         0.0.0.0:*                           4441/cilium-agent
+udp        0      0 0.0.0.0:49160           0.0.0.0:*                           5392/rpc.statd
+udp        0      0 127.0.0.54:53           0.0.0.0:*                           344/systemd-resolve
+udp        0      0 127.0.0.53:53           0.0.0.0:*                           344/systemd-resolve
+udp        0      0 10.55.16.8:68           0.0.0.0:*                           219/systemd-network
+udp        0      0 0.0.0.0:111             0.0.0.0:*                           5374/rpcbind
+udp        0      0 127.0.0.1:323           0.0.0.0:*                           370/chronyd
+udp        0      0 127.0.0.1:632           0.0.0.0:*                           5392/rpc.statd
+udp        0      0 :::60885                :::*                                5392/rpc.statd
+udp        0      0 :::111                  :::*                                5374/rpcbind
+udp        0      0 ::1:323                 :::*                                370/chronyd
+pod "node-debugger-gke-ci-karim-assimov-ci-karim-assimov-888e3574-7ugt-m9zb8" deleted from default namespace
+[2026-12-10T22:36:23Z] == app containers run as uid 10001, read-only root fs
+uid=10001(app) gid=10001(app) groups=10001(app)
+touch: cannot touch '/should-fail': Read-only file system
+total 0
+lrwxrwxrwx 1 root app 18 Dec 10 22:09 db-password -> ..data/db-password
+lrwxrwxrwx 1 root app 17 Dec 10 22:09 secret-key -> ..data/secret-key

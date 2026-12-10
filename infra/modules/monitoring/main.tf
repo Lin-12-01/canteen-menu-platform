@@ -169,7 +169,7 @@ resource "google_monitoring_alert_policy" "db_disk" {
   conditions {
     display_name = "agent disk percent_used > 80 for 5 min"
     condition_threshold {
-      filter          = "resource.type = \"gce_instance\" AND metric.type = \"agent.googleapis.com/disk/percent_used\" AND metric.labels.state = \"used\" AND metadata.user_labels.role = \"mysql\""
+      filter          = "resource.type = \"gce_instance\" AND metric.type = \"agent.googleapis.com/disk/percent_used\" AND metric.labels.state = \"used\" AND metric.labels.device = starts_with(\"/dev/sd\") AND metadata.user_labels.role = \"mysql\""
       comparison      = "COMPARISON_GT"
       threshold_value = 80
       duration        = "300s"
@@ -184,7 +184,7 @@ resource "google_monitoring_alert_policy" "db_disk" {
     auto_close = local.auto_close
   }
   documentation {
-    content   = "Grow the data disk (pd-balanced can be resized online) or purge binlogs. ${local.doc_runbook}"
+    content   = "Real disks only (/dev/sd*; snap /dev/loop* images are always 100%). Grow the data disk (pd-balanced can be resized online) or purge binlogs. ${local.doc_runbook}"
     mime_type = "text/markdown"
   }
 }
@@ -205,7 +205,7 @@ locals {
       restarts   = ["Pod restarts (increase 10m)", "sum by (pod_name) (increase(kubernetes_io:container_restart_count{monitored_resource=\"k8s_container\",namespace_name=\"${local.ns}\"}[10m]))"]
       db_lag     = ["MySQL replica lag (s)", "max by (instance_id) (workload_googleapis_com:mysql_replica_time_behind_source{monitored_resource=\"gce_instance\"})"]
       db_threads = ["MySQL threads (connections)", "sum by (instance_id, kind) (workload_googleapis_com:mysql_threads{monitored_resource=\"gce_instance\"})"]
-      db_disk    = ["MySQL VM disk used %", "max by (instance_id, device) (agent_googleapis_com:disk_percent_used{monitored_resource=\"gce_instance\",state=\"used\"})"]
+      db_disk    = ["MySQL VM disk used %", "max by (instance_id, device) (agent_googleapis_com:disk_percent_used{monitored_resource=\"gce_instance\",state=\"used\",device=~\"/dev/sd.*\"})"]
       db_cpu     = ["MySQL VM CPU utilization", "avg by (instance_id) (compute_googleapis_com:instance_cpu_utilization{monitored_resource=\"gce_instance\"})"]
     } : k => { title = v[0], query = v[1] }
   }

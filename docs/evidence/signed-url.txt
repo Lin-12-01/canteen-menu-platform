@@ -1,0 +1,10 @@
+{"title":"Samsa","description":"Baked pastry with lamb — 600 KZT","id":9,"created_at":"2026-12-10T22:33:40","attachment_name":"samsa.jpg"}
+signed URL (truncated): https://storage.googleapis.com/ci-karim-assimov-5235-files/items/9/9b50c4acd2a9461dbbe9c9ab7bfce940?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog...
+[2026-12-10T22:33:41Z] download now:
+HTTP 200
+[2026-12-10T22:33:42Z] direct, unsigned object URL (bucket is private):
+HTTP 403
+[2026-12-10T22:33:42Z] waiting 70 s for expiry...
+<Error><Code>ExpiredToken</Code><Message>Invalid argument.</Message><Details>The provided token has expired. Request signature expired at: 2026-12-10T22:34:41+00:00</Details></Error>
+
+HTTP 400
