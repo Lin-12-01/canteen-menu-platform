@@ -7,12 +7,11 @@ output "notification_channel" {
 }
 
 output "alert_policies" {
-  value = [
-    google_monitoring_alert_policy.cpu.display_name,
-    google_monitoring_alert_policy.errors_5xx.display_name,
-    google_monitoring_alert_policy.latency_p95.display_name,
-    google_monitoring_alert_policy.db_down.display_name,
-    google_monitoring_alert_policy.replication_lag.display_name,
-    google_monitoring_alert_policy.db_disk.display_name,
-  ]
+  value = concat(
+    [google_monitoring_alert_policy.cpu.display_name, google_monitoring_alert_policy.db_disk.display_name],
+    google_monitoring_alert_policy.errors_5xx[*].display_name,
+    google_monitoring_alert_policy.latency_p95[*].display_name,
+    google_monitoring_alert_policy.db_down[*].display_name,
+    google_monitoring_alert_policy.replication_lag[*].display_name,
+  )
 }

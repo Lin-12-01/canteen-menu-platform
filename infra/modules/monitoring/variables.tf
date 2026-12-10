@@ -37,3 +37,9 @@ variable "replication_lag_seconds" {
 variable "rpo_hours" {
   type = number
 }
+
+variable "metric_alerts_enabled" {
+  description = "Create the PromQL alert policies (only after their metrics exist: app deployed + Ops Agent running)."
+  type        = bool
+  default     = false
+}

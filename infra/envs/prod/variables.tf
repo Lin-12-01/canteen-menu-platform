@@ -131,3 +131,9 @@ variable "database_name" {
 variable "alert_email" {
   type = string
 }
+
+variable "metric_alerts_enabled" {
+  description = "Phase 2 of a fresh build: create PromQL alerts once app/DB metrics exist (make alerts)."
+  type        = bool
+  default     = false
+}

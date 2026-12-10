@@ -65,8 +65,14 @@ resource "google_monitoring_alert_policy" "cpu" {
   }
 }
 
+# 2-5) PromQL alerts. Cloud Monitoring rejects a PromQL alert whose metric has
+# never been written, so these are created in a second apply, after the app is
+# deployed (http_*, db_up from Managed Prometheus) and the Ops Agent reports
+# MySQL metrics:  make alerts   (= terraform apply -var metric_alerts_enabled=true)
+
 # 2) 5xx above the variant threshold per minute -------------------------------
 resource "google_monitoring_alert_policy" "errors_5xx" {
+  count        = var.metric_alerts_enabled ? 1 : 0 # needs the metric to exist first (see variables.tf)
   display_name = "${var.prefix} 5xx > ${var.alert_5xx_per_min}/min"
   combiner     = "OR"
   conditions {
@@ -89,6 +95,7 @@ resource "google_monitoring_alert_policy" "errors_5xx" {
 
 # 3) p95 latency ----------------------------------------------------------------
 resource "google_monitoring_alert_policy" "latency_p95" {
+  count        = var.metric_alerts_enabled ? 1 : 0 # needs the metric to exist first (see variables.tf)
   display_name = "${var.prefix} p95 latency > ${var.p95_latency_seconds}s"
   combiner     = "OR"
   conditions {
@@ -111,6 +118,7 @@ resource "google_monitoring_alert_policy" "latency_p95" {
 
 # 4) unhealthy targets: pods report the database as down -----------------------
 resource "google_monitoring_alert_policy" "db_down" {
+  count        = var.metric_alerts_enabled ? 1 : 0 # needs the metric to exist first (see variables.tf)
   display_name = "${var.prefix} app cannot reach MySQL (db_up = 0)"
   combiner     = "OR"
   conditions {
@@ -133,6 +141,7 @@ resource "google_monitoring_alert_policy" "db_down" {
 
 # 5) replication lag --------------------------------------------------------------
 resource "google_monitoring_alert_policy" "replication_lag" {
+  count        = var.metric_alerts_enabled ? 1 : 0 # needs the metric to exist first (see variables.tf)
   display_name = "${var.prefix} MySQL replica lag > ${var.replication_lag_seconds}s"
   combiner     = "OR"
   conditions {

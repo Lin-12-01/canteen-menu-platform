@@ -97,4 +97,6 @@ module "monitoring" {
   alert_cpu_pct     = var.alert_cpu_pct
   alert_5xx_per_min = var.alert_5xx_per_min
   rpo_hours         = var.rpo_hours
+
+  metric_alerts_enabled = var.metric_alerts_enabled
 }

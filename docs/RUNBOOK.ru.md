@@ -179,6 +179,13 @@ curl -k https://$IP/info
 | 10 | `./scripts/drills/db-failover.sh` | §7 failover, RTO/RPO (делай **последним** в сессии — после него проще teardown+apply) |
 | 11 | `./scripts/rotate-app-rw.sh` | §8 rotation (stretch goal) |
 
+### Алерты на метрики приложения и БД (второй этап apply)
+Cloud Monitoring не даёт создать PromQL-алерт на метрику, которой ещё нет. Поэтому 4 алерта
+(5xx, p95, db_up, replica lag) создаются после деплоя, когда метрики уже пошли (~10 мин):
+```bash
+make alerts
+```
+
 ### Load test (scheduled peak) + scaling
 В одном терминале:
 ```bash

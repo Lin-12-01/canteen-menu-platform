@@ -1,4 +1,4 @@
-.PHONY: venv test lint fmt fmt-tf validate-tf build up down logs render bootstrap-tf plan apply k8s-bootstrap deploy evidence teardown
+.PHONY: alerts venv test lint fmt fmt-tf validate-tf build up down logs render bootstrap-tf plan apply k8s-bootstrap deploy evidence teardown
 
 TF_PROD = terraform -chdir=infra/envs/prod
 
@@ -43,6 +43,9 @@ plan:
 
 apply:             ## timed, for the reproducibility evidence
 	$(TF_PROD) init -backend-config=backend.hcl && { time $(TF_PROD) apply -auto-approve ; } 2>&1 | tee docs/evidence/terraform-apply.txt
+
+alerts:            ## phase 2: PromQL alerts, after the app is deployed and metrics flow (~10 min after deploy)
+	$(TF_PROD) apply -auto-approve -var metric_alerts_enabled=true
 
 k8s-bootstrap:
 	./scripts/k8s-bootstrap.sh
