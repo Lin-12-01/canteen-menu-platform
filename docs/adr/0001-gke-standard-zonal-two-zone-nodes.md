@@ -9,8 +9,9 @@ $300 / 90-day Free Trial credit. The budget cap is **$15/month**, the app tier m
 
 ## Decision
 GKE **Standard**, **zonal** control plane in `europe-west1-b`, one node pool with nodes in
-`europe-west1-b` **and** `europe-west1-c` (`node_locations`), `e2-medium` nodes, cluster
-autoscaler 2 → 3 nodes (`BALANCED`), private nodes, Workload Identity, Dataplane V2,
+`europe-west1-b` **and** `europe-west1-c` (`node_locations`), `e2-standard-2` nodes (first `e2-medium`: after GKE system pods
+there was no CPU left for a second app pod → changed in place), cluster autoscaler bounded at 2 nodes
+(`BALANCED`) because the Free Trial quota is 8 vCPU (2×2 nodes + 2×2 DB VMs), private nodes, Workload Identity, Dataplane V2,
 release channel REGULAR with auto-upgrade/auto-repair.
 
 ## Alternatives considered

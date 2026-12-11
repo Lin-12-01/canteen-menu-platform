@@ -1,0 +1,492 @@
+
+Report Summary
+
+┌─────────────────────────────────────────┬────────────┬───────────────────┐
+│                 Target                  │    Type    │ Misconfigurations │
+├─────────────────────────────────────────┼────────────┼───────────────────┤
+│ Dockerfile                              │ dockerfile │         0         │
+├─────────────────────────────────────────┼────────────┼───────────────────┤
+│ infra/bootstrap                         │ terraform  │         0         │
+├─────────────────────────────────────────┼────────────┼───────────────────┤
+│ infra/bootstrap/main.tf                 │ terraform  │         1         │
+├─────────────────────────────────────────┼────────────┼───────────────────┤
+│ infra/envs/prod                         │ terraform  │         0         │
+├─────────────────────────────────────────┼────────────┼───────────────────┤
+│ infra/modules/database/main.tf          │ terraform  │         1         │
+├─────────────────────────────────────────┼────────────┼───────────────────┤
+│ infra/modules/gke/main.tf               │ terraform  │         1         │
+├─────────────────────────────────────────┼────────────┼───────────────────┤
+│ infra/modules/network/main.tf           │ terraform  │         4         │
+├─────────────────────────────────────────┼────────────┼───────────────────┤
+│ infra/modules/storage/main.tf           │ terraform  │         2         │
+├─────────────────────────────────────────┼────────────┼───────────────────┤
+│ k8s/app/10-config.yaml                  │ kubernetes │         2         │
+├─────────────────────────────────────────┼────────────┼───────────────────┤
+│ k8s/app/20-deployment.yaml              │ kubernetes │         1         │
+├─────────────────────────────────────────┼────────────┼───────────────────┤
+│ k8s/app/30-service-ingress.yaml         │ kubernetes │         0         │
+├─────────────────────────────────────────┼────────────┼───────────────────┤
+│ k8s/app/40-scaling.yaml                 │ kubernetes │         8         │
+├─────────────────────────────────────────┼────────────┼───────────────────┤
+│ k8s/app/50-observability-netpol.yaml    │ kubernetes │         0         │
+├─────────────────────────────────────────┼────────────┼───────────────────┤
+│ k8s/platform/mysql-endpoint.yaml        │ kubernetes │         0         │
+├─────────────────────────────────────────┼────────────┼───────────────────┤
+│ k8s/rbac/00-namespace-and-accounts.yaml │ kubernetes │         0         │
+└─────────────────────────────────────────┴────────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+infra/bootstrap/main.tf (terraform)
+===================================
+Tests: 1 (SUCCESSES: 0, FAILURES: 1)
+Failures: 1 (LOW: 1, MEDIUM: 0, HIGH: 0, CRITICAL: 0)
+
+GCP-0066 (LOW): Storage bucket encryption does not use a customer-managed key.
+════════════════════════════════════════
+Using unmanaged keys makes rotation and general management difficult.
+
+
+See https://avd.aquasec.com/misconfig/gcp-0066
+────────────────────────────────────────
+ infra/bootstrap/main.tf:72-92
+────────────────────────────────────────
+  72 ┌ resource "google_storage_bucket" "tfstate" {
+  73 │   name                        = "${var.resource_prefix}-tfstate"
+  74 │   location                    = var.region
+  75 │   uniform_bucket_level_access = true
+  76 │   public_access_prevention    = "enforced"
+  77 │   force_destroy               = false # never lose state by accident
+  78 │ 
+  79 │   versioning {
+  80 └     enabled = true # every state write is a recoverable version
+  ..   
+────────────────────────────────────────
+
+
+
+infra/modules/database/main.tf (terraform)
+==========================================
+Tests: 1 (SUCCESSES: 0, FAILURES: 1)
+Failures: 1 (LOW: 1, MEDIUM: 0, HIGH: 0, CRITICAL: 0)
+
+GCP-0034 (LOW): Disk is not encrypted with a customer managed key.
+════════════════════════════════════════
+Using unmanaged keys makes rotation and general management difficult.
+
+
+See https://avd.aquasec.com/misconfig/gcp-0034
+────────────────────────────────────────
+ infra/modules/database/main.tf:96-104
+   via infra/envs/prod/main.tf:69-89 (module.database)
+────────────────────────────────────────
+  96 ┌ resource "google_compute_disk" "data" {
+  97 │   for_each = local.nodes
+  98 │   name     = "${var.prefix}-mysql-${each.key}-data"
+  99 │   zone     = each.value.zone
+ 100 │   type     = "pd-balanced"
+ 101 │   size     = var.data_disk_gb
+ 102 │   labels   = merge(var.labels, { role = "mysql-data", node = each.key })
+ 103 │   # encrypted at rest with Google-managed keys (default)
+ 104 └ }
+────────────────────────────────────────
+
+
+
+infra/modules/gke/main.tf (terraform)
+=====================================
+Tests: 1 (SUCCESSES: 0, FAILURES: 1)
+Failures: 1 (LOW: 0, MEDIUM: 0, HIGH: 1, CRITICAL: 0)
+
+GCP-0061 (HIGH): Cluster does not have master authorized networks enabled.
+════════════════════════════════════════
+Enabling authorized networks means you can restrict master access to a fixed set of CIDR ranges
+
+
+See https://avd.aquasec.com/misconfig/gcp-0061
+────────────────────────────────────────
+ infra/modules/gke/main.tf:8-83
+   via infra/envs/prod/main.tf:47-67 (module.gke)
+────────────────────────────────────────
+   8 ┌ resource "google_container_cluster" "this" {
+   9 │   name     = "${var.prefix}-gke"
+  10 │   location = var.zones[0]
+  11 │   # For a zonal cluster list the ADDITIONAL node zones here (the cluster zone is implied).
+  12 │   node_locations = slice(var.zones, 1, length(var.zones))
+  13 │ 
+  14 │   deletion_protection      = false # reproducible destroy/apply (course requirement)
+  15 │   remove_default_node_pool = true
+  16 └   initial_node_count       = 1
+  ..   
+────────────────────────────────────────
+
+
+
+infra/modules/network/main.tf (terraform)
+=========================================
+Tests: 4 (SUCCESSES: 0, FAILURES: 4)
+Failures: 4 (LOW: 2, MEDIUM: 2, HIGH: 0, CRITICAL: 0)
+
+GCP-0029 (LOW): Subnetwork does not have VPC flow logs enabled.
+════════════════════════════════════════
+VPC flow logs record information about all traffic, which is a vital tool in reviewing anomalous traffic.
+
+
+See https://avd.aquasec.com/misconfig/gcp-0029
+────────────────────────────────────────
+ infra/modules/network/main.tf:36-42
+   via infra/envs/prod/main.tf:30-36 (module.network)
+────────────────────────────────────────
+  36 ┌ resource "google_compute_subnetwork" "public" {
+  37 │   name                     = "${var.prefix}-public"
+  38 │   region                   = var.region
+  39 │   network                  = google_compute_network.vpc.id
+  40 │   ip_cidr_range            = local.cidr.public
+  41 │   private_ip_google_access = true
+  42 └ }
+────────────────────────────────────────
+
+
+GCP-0029 (LOW): Subnetwork does not have VPC flow logs enabled.
+════════════════════════════════════════
+VPC flow logs record information about all traffic, which is a vital tool in reviewing anomalous traffic.
+
+
+See https://avd.aquasec.com/misconfig/gcp-0029
+────────────────────────────────────────
+ infra/modules/network/main.tf:44-59
+   via infra/envs/prod/main.tf:30-36 (module.network)
+────────────────────────────────────────
+  44 ┌ resource "google_compute_subnetwork" "app" {
+  45 │   name                     = "${var.prefix}-app"
+  46 │   region                   = var.region
+  47 │   network                  = google_compute_network.vpc.id
+  48 │   ip_cidr_range            = local.cidr.app
+  49 │   private_ip_google_access = true # pull images / call Google APIs without NAT
+  50 │ 
+  51 │   secondary_ip_range {
+  52 └     range_name    = "${var.prefix}-pods"
+  ..   
+────────────────────────────────────────
+
+
+GCP-0076 (MEDIUM): Subnetwork does not have flow logs enabled.
+════════════════════════════════════════
+Flow logs for subnets should be enabled to capture network traffic details for security analysis.
+
+
+See https://avd.aquasec.com/misconfig/gcp-0076
+────────────────────────────────────────
+ infra/modules/network/main.tf:36-42
+   via infra/envs/prod/main.tf:30-36 (module.network)
+────────────────────────────────────────
+  36 ┌ resource "google_compute_subnetwork" "public" {
+  37 │   name                     = "${var.prefix}-public"
+  38 │   region                   = var.region
+  39 │   network                  = google_compute_network.vpc.id
+  40 │   ip_cidr_range            = local.cidr.public
+  41 │   private_ip_google_access = true
+  42 └ }
+────────────────────────────────────────
+
+
+GCP-0076 (MEDIUM): Subnetwork does not have flow logs enabled.
+════════════════════════════════════════
+Flow logs for subnets should be enabled to capture network traffic details for security analysis.
+
+
+See https://avd.aquasec.com/misconfig/gcp-0076
+────────────────────────────────────────
+ infra/modules/network/main.tf:44-59
+   via infra/envs/prod/main.tf:30-36 (module.network)
+────────────────────────────────────────
+  44 ┌ resource "google_compute_subnetwork" "app" {
+  45 │   name                     = "${var.prefix}-app"
+  46 │   region                   = var.region
+  47 │   network                  = google_compute_network.vpc.id
+  48 │   ip_cidr_range            = local.cidr.app
+  49 │   private_ip_google_access = true # pull images / call Google APIs without NAT
+  50 │ 
+  51 │   secondary_ip_range {
+  52 └     range_name    = "${var.prefix}-pods"
+  ..   
+────────────────────────────────────────
+
+
+
+infra/modules/storage/main.tf (terraform)
+=========================================
+Tests: 2 (SUCCESSES: 0, FAILURES: 2)
+Failures: 2 (LOW: 2, MEDIUM: 0, HIGH: 0, CRITICAL: 0)
+
+GCP-0066 (LOW): Storage bucket encryption does not use a customer-managed key.
+════════════════════════════════════════
+Using unmanaged keys makes rotation and general management difficult.
+
+
+See https://avd.aquasec.com/misconfig/gcp-0066
+────────────────────────────────────────
+ infra/modules/storage/main.tf:9-49
+   via infra/envs/prod/main.tf:38-45 (module.storage)
+────────────────────────────────────────
+   9 ┌ resource "google_storage_bucket" "files" {
+  10 │   name                        = "${var.prefix}-files"
+  11 │   location                    = var.region
+  12 │   storage_class               = "STANDARD"
+  13 │   uniform_bucket_level_access = true       # no per-object ACLs
+  14 │   public_access_prevention    = "enforced" # = Block Public Access
+  15 │   force_destroy               = true       # reproducible destroy/apply in a course project
+  16 │ 
+  17 └   versioning {
+  ..   
+────────────────────────────────────────
+
+
+GCP-0066 (LOW): Storage bucket encryption does not use a customer-managed key.
+════════════════════════════════════════
+Using unmanaged keys makes rotation and general management difficult.
+
+
+See https://avd.aquasec.com/misconfig/gcp-0066
+────────────────────────────────────────
+ infra/modules/storage/main.tf:51-80
+   via infra/envs/prod/main.tf:38-45 (module.storage)
+────────────────────────────────────────
+  51 ┌ resource "google_storage_bucket" "backups" {
+  52 │   name                        = "${var.prefix}-backups"
+  53 │   location                    = var.region
+  54 │   storage_class               = "STANDARD"
+  55 │   uniform_bucket_level_access = true
+  56 │   public_access_prevention    = "enforced"
+  57 │   force_destroy               = true
+  58 │ 
+  59 └   versioning {
+  ..   
+────────────────────────────────────────
+
+
+
+k8s/app/10-config.yaml (kubernetes)
+===================================
+Tests: 115 (SUCCESSES: 113, FAILURES: 2)
+Failures: 2 (LOW: 0, MEDIUM: 1, HIGH: 1, CRITICAL: 0)
+
+KSV-01010 (MEDIUM): ConfigMap 'canteen-menu-config' in '${NAMESPACE}' namespace stores sensitive contents in key(s) or value(s) '{"LOG_LEVEL"}'
+════════════════════════════════════════
+Storing sensitive content such as usernames and email addresses in configMaps is unsafe
+
+See https://avd.aquasec.com/misconfig/ksv-01010
+────────────────────────────────────────
+
+
+KSV-0109 (HIGH): ConfigMap 'canteen-menu-config' in '${NAMESPACE}' namespace stores secrets in key(s) or value(s) '{"PASSWORD_MIN_LENGTH"}'
+════════════════════════════════════════
+Storing secrets in configMaps is unsafe
+
+See https://avd.aquasec.com/misconfig/ksv-0109
+────────────────────────────────────────
+
+
+
+k8s/app/20-deployment.yaml (kubernetes)
+=======================================
+Tests: 115 (SUCCESSES: 114, FAILURES: 1)
+Failures: 1 (LOW: 0, MEDIUM: 1, HIGH: 0, CRITICAL: 0)
+
+KSV-0013 (MEDIUM): Container 'app' of Deployment 'canteen-menu' should specify an image tag
+════════════════════════════════════════
+It is best to avoid using the ':latest' image tag when deploying containers in production. Doing so makes it hard to track which version of the image is running, and hard to roll back the version.
+
+See https://avd.aquasec.com/misconfig/ksv-0013
+────────────────────────────────────────
+ k8s/app/20-deployment.yaml:55-116
+────────────────────────────────────────
+  55 ┌         - name: app
+  56 │           image: ${IMAGE}
+  57 │           imagePullPolicy: IfNotPresent
+  58 │           ports:
+  59 │             - name: http
+  60 │               containerPort: 8000
+  61 │           envFrom:
+  62 │             - configMapRef:
+  63 └                 name: canteen-menu-config
+  ..   
+────────────────────────────────────────
+
+
+
+k8s/app/40-scaling.yaml (kubernetes)
+====================================
+Tests: 123 (SUCCESSES: 115, FAILURES: 8)
+Failures: 8 (LOW: 4, MEDIUM: 4, HIGH: 0, CRITICAL: 0)
+
+KSV-0013 (MEDIUM): Container 'patch-hpa' of CronJob 'peak-breakfast-down' should specify an image tag
+════════════════════════════════════════
+It is best to avoid using the ':latest' image tag when deploying containers in production. Doing so makes it hard to track which version of the image is running, and hard to roll back the version.
+
+See https://avd.aquasec.com/misconfig/ksv-0013
+────────────────────────────────────────
+ k8s/app/40-scaling.yaml:131-157
+────────────────────────────────────────
+ 131 ┌             runAsNonRoot: true
+ 132 │             runAsUser: 10001
+ 133 │             seccompProfile: { type: RuntimeDefault }
+ 134 │           containers:
+ 135 │             - name: patch-hpa
+ 136 │               image: ${IMAGE}
+ 137 │               env:
+ 138 │                 - { name: MIN_REPLICAS, value: "2" }
+ 139 └                 - { name: HPA_NAME, value: "canteen-menu" }
+ ...   
+────────────────────────────────────────
+
+
+KSV-0013 (MEDIUM): Container 'patch-hpa' of CronJob 'peak-breakfast-up' should specify an image tag
+════════════════════════════════════════
+It is best to avoid using the ':latest' image tag when deploying containers in production. Doing so makes it hard to track which version of the image is running, and hard to roll back the version.
+
+See https://avd.aquasec.com/misconfig/ksv-0013
+────────────────────────────────────────
+ k8s/app/40-scaling.yaml:77-103
+────────────────────────────────────────
+  77 ┌             runAsUser: 10001
+  78 │             seccompProfile: { type: RuntimeDefault }
+  79 │           containers:
+  80 │             - name: patch-hpa
+  81 │               image: ${IMAGE}
+  82 │               env:
+  83 │                 - { name: MIN_REPLICAS, value: "3" }
+  84 │                 - { name: HPA_NAME, value: "canteen-menu" }
+  85 └                 - { name: HPA_NAMESPACE, value: "${NAMESPACE}" }
+  ..   
+────────────────────────────────────────
+
+
+KSV-0013 (MEDIUM): Container 'patch-hpa' of CronJob 'peak-lunch-down' should specify an image tag
+════════════════════════════════════════
+It is best to avoid using the ':latest' image tag when deploying containers in production. Doing so makes it hard to track which version of the image is running, and hard to roll back the version.
+
+See https://avd.aquasec.com/misconfig/ksv-0013
+────────────────────────────────────────
+ k8s/app/40-scaling.yaml:239-265
+────────────────────────────────────────
+ 239 ┌           restartPolicy: OnFailure
+ 240 │           securityContext:
+ 241 │             runAsNonRoot: true
+ 242 │             runAsUser: 10001
+ 243 │             seccompProfile: { type: RuntimeDefault }
+ 244 │           containers:
+ 245 │             - name: patch-hpa
+ 246 │               image: ${IMAGE}
+ 247 └               env:
+ ...   
+────────────────────────────────────────
+
+
+KSV-0013 (MEDIUM): Container 'patch-hpa' of CronJob 'peak-lunch-up' should specify an image tag
+════════════════════════════════════════
+It is best to avoid using the ':latest' image tag when deploying containers in production. Doing so makes it hard to track which version of the image is running, and hard to roll back the version.
+
+See https://avd.aquasec.com/misconfig/ksv-0013
+────────────────────────────────────────
+ k8s/app/40-scaling.yaml:185-211
+────────────────────────────────────────
+ 185 ┌           securityContext:
+ 186 │             runAsNonRoot: true
+ 187 │             runAsUser: 10001
+ 188 │             seccompProfile: { type: RuntimeDefault }
+ 189 │           containers:
+ 190 │             - name: patch-hpa
+ 191 │               image: ${IMAGE}
+ 192 │               env:
+ 193 └                 - { name: MIN_REPLICAS, value: "4" }
+ ...   
+────────────────────────────────────────
+
+
+KSV-0021 (LOW): Container 'patch-hpa' of CronJob 'peak-breakfast-down' should set 'securityContext.runAsGroup' > 10000
+════════════════════════════════════════
+Force the container to run with group ID > 10000 to avoid conflicts with the host’s user table.
+
+See https://avd.aquasec.com/misconfig/ksv-0021
+────────────────────────────────────────
+ k8s/app/40-scaling.yaml:131-157
+────────────────────────────────────────
+ 131 ┌             runAsNonRoot: true
+ 132 │             runAsUser: 10001
+ 133 │             seccompProfile: { type: RuntimeDefault }
+ 134 │           containers:
+ 135 │             - name: patch-hpa
+ 136 │               image: ${IMAGE}
+ 137 │               env:
+ 138 │                 - { name: MIN_REPLICAS, value: "2" }
+ 139 └                 - { name: HPA_NAME, value: "canteen-menu" }
+ ...   
+────────────────────────────────────────
+
+
+KSV-0021 (LOW): Container 'patch-hpa' of CronJob 'peak-breakfast-up' should set 'securityContext.runAsGroup' > 10000
+════════════════════════════════════════
+Force the container to run with group ID > 10000 to avoid conflicts with the host’s user table.
+
+See https://avd.aquasec.com/misconfig/ksv-0021
+────────────────────────────────────────
+ k8s/app/40-scaling.yaml:77-103
+────────────────────────────────────────
+  77 ┌             runAsUser: 10001
+  78 │             seccompProfile: { type: RuntimeDefault }
+  79 │           containers:
+  80 │             - name: patch-hpa
+  81 │               image: ${IMAGE}
+  82 │               env:
+  83 │                 - { name: MIN_REPLICAS, value: "3" }
+  84 │                 - { name: HPA_NAME, value: "canteen-menu" }
+  85 └                 - { name: HPA_NAMESPACE, value: "${NAMESPACE}" }
+  ..   
+────────────────────────────────────────
+
+
+KSV-0021 (LOW): Container 'patch-hpa' of CronJob 'peak-lunch-down' should set 'securityContext.runAsGroup' > 10000
+════════════════════════════════════════
+Force the container to run with group ID > 10000 to avoid conflicts with the host’s user table.
+
+See https://avd.aquasec.com/misconfig/ksv-0021
+────────────────────────────────────────
+ k8s/app/40-scaling.yaml:239-265
+────────────────────────────────────────
+ 239 ┌           restartPolicy: OnFailure
+ 240 │           securityContext:
+ 241 │             runAsNonRoot: true
+ 242 │             runAsUser: 10001
+ 243 │             seccompProfile: { type: RuntimeDefault }
+ 244 │           containers:
+ 245 │             - name: patch-hpa
+ 246 │               image: ${IMAGE}
+ 247 └               env:
+ ...   
+────────────────────────────────────────
+
+
+KSV-0021 (LOW): Container 'patch-hpa' of CronJob 'peak-lunch-up' should set 'securityContext.runAsGroup' > 10000
+════════════════════════════════════════
+Force the container to run with group ID > 10000 to avoid conflicts with the host’s user table.
+
+See https://avd.aquasec.com/misconfig/ksv-0021
+────────────────────────────────────────
+ k8s/app/40-scaling.yaml:185-211
+────────────────────────────────────────
+ 185 ┌           securityContext:
+ 186 │             runAsNonRoot: true
+ 187 │             runAsUser: 10001
+ 188 │             seccompProfile: { type: RuntimeDefault }
+ 189 │           containers:
+ 190 │             - name: patch-hpa
+ 191 │               image: ${IMAGE}
+ 192 │               env:
+ 193 └                 - { name: MIN_REPLICAS, value: "4" }
+ ...   
+────────────────────────────────────────
+
+
